@@ -4,7 +4,7 @@
 <p>{content}</p>
 <style>
     p{
-        font-size: 1.25em;
+        font-size: 1.5em;
         font-weight: lighter;
         margin: 0;
         font-style: italic;

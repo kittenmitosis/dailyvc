@@ -15,12 +15,12 @@ footer{
 flex-wrap: wrap;
     gap:1px;
     padding: 0 5px;
-    color:#b0b0b0;
+    color:#717171;
 }
     span{
-        font-size: 5px;
+        font-size: 10px;
         height: fit-content;
-        line-height: 5px;
+        line-height: 10px;
         display: inline;
         margin: 0 1px;
 

@@ -53,7 +53,7 @@ function mouseMove(event: MouseEvent){
     text-align: center;
     gap: 10px;
     margin: 0 auto;
-    max-width: 500px;
+    max-width: 700px;
     height: 100%;
     background-color:oldlace;
     padding: 30px 0;
@@ -63,6 +63,9 @@ function mouseMove(event: MouseEvent){
 ::selection{
     background-color: black;
     color:#fff;
+}
+h1{
+    font-size: 3em;
 }
     h1,h3,p{
         margin: 0;
@@ -74,7 +77,7 @@ function mouseMove(event: MouseEvent){
         height: 25px;
         padding: 0 10px;
         font-family: 'Lekton', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-        font-size: 13px;
+        font-size: 15px;
         margin: 7.5px 0;
         margin-bottom: 15px;
         border-radius: 5px;
@@ -91,6 +94,9 @@ function mouseMove(event: MouseEvent){
     }
     .attributions-container{
         margin-top:auto ;
+    }
+    #tagline{
+        font-size: 1.25em;
     }
     br{
         height: 1px;
