@@ -9,7 +9,7 @@
 <img width="300px" src={slide.image_url} alt={slide.alt}/>
 <figcaption>
 <span>{slide.first_half_caption}</span>
-<span class='hidden'>{slide.hidden}<span class="hover-me">hover me</span></span>
+<span class='hidden'>{slide.hidden}<span class="hover-me">hover</span></span>
 <span>{slide.second_half_cpation}</span>
 </figcaption>
 </figure>
@@ -17,19 +17,19 @@
 </section>
 </div>
 <style>
-.info-pill{
-    color:rgba(0, 0, 0, 0.23);
-    padding: 2px 8px;
-    border-radius: 55px;
-    font-size: 15px;
-}
 .hover-me{
     position:absolute;
     inset: 0;
-    color:rgba(255, 255, 255, 0.283);
+    color:rgba(176, 176, 176, 0.233);
     font-size: 12.5px;
     margin: 0;
     align-self: center;
+    display: flex;
+    justify-content: center;
+    align-items:center ;
+    font-weight: normal;
+    font-family: 'Lekton', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
 }
     figcaption{
         display: inline;
@@ -38,11 +38,11 @@
     }
     .hidden{
         display: inline-block;
-        background-color: #fd6a20;
+        background-color: #070707;
         color: #f1641e00;
         border-radius: 5px;
-        box-shadow: inset #ff945f 1px 1px 5px;
-        box-shadow: inset #00000018 0px -1px 5px;
+        box-shadow: inset #000000 1px 1px 5px;
+        box-shadow: inset #bbbbbbf2 0px -1px 5px;
         white-space: no-wrap;
         transition: background-color 0.25s, color 0.5s, box-shadow 0.5s ;
         padding: 0.5px 2px ;
