@@ -3,6 +3,7 @@ import Date from "#lib/components/Date.svelte";
 import Big from "#lib/components/Big.svelte";
 import Slideshow from "#lib/components/Slideshow.svelte";
 import '../routes/styles.css'
+import ImageCreditsFooter from "#lib/components/ImageCreditsFooter.svelte";
 
 let x = $state(-100)
 let y = $state(-100)
@@ -38,8 +39,11 @@ function mouseMove(event: MouseEvent){
 <p id="tagline">Hover on some of the orange rectangles below to see what sort of questions you'll answer </p>
 <button>Play today's game</button>
 <Slideshow />
-
+<div class="attributions-container">
+<ImageCreditsFooter/>
+</div>
 </section>
+
 <style>
     section{
     font-family: 'Forum', 'Courier New', Courier, monospace;
@@ -53,6 +57,7 @@ function mouseMove(event: MouseEvent){
     height: 100%;
     background-color:oldlace;
     padding: 30px 0;
+    padding-bottom: 5px;
     box-sizing: border-box;
 }
 ::selection{
@@ -83,6 +88,9 @@ function mouseMove(event: MouseEvent){
     button:hover{
         box-shadow: #fff inset 0px 0px 15px;
 
+    }
+    .attributions-container{
+        margin-top:auto ;
     }
     br{
         height: 1px;
