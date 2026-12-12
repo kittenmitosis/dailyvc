@@ -51,7 +51,6 @@
         .hidden:hover{
         box-shadow: none;
         color: inherit;
-        cursor: pointer;
         content: hover;
         background-color: black;
         color: white;
