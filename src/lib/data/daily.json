@@ -9,7 +9,12 @@
         {"id":1,
         "type":"valuation",
         "companies":["cluely","ramp"],
-        "answer": "cluely"
+         "answer": "cluely"
+    },
+           {"id":2,
+        "type":"valuation",
+        "companies":["hackclub","tesla"],
+         "answer": "tesla"
     }
     ]
   }

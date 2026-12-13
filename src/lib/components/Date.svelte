@@ -30,3 +30,9 @@
 </script>
 
 <h3>{wordedDate}</h3>
+
+<style>
+    h3{
+        margin:0;
+    }
+</style>
