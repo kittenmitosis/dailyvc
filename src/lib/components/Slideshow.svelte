@@ -47,6 +47,8 @@
         transition: background-color 0.25s, color 0.5s, box-shadow 0.5s ;
         padding: 0.5px 2px ;
         position: relative;
+        user-select: none;
+        -webkit-user-select:none;
     }
         .hidden:hover{
         box-shadow: none;
@@ -71,6 +73,11 @@
     }
     figcaption > p {
         width: fit-content;
+    }
+
+
+    ::selection.hover-me{
+        display: hidden;
     }
     section{
         display: flex;

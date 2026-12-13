@@ -1,0 +1,1829 @@
+[
+  {
+    "id": "activisionblizzard_historical_acquisition_microsoft",
+    "company_id": "activisionblizzard",
+    "organisation_id": "microsoft",
+    "relationship": "historical_acquisition",
+    "year": 2023,
+    "source_url": "https://en.wikipedia.org/wiki/Activision_Blizzard",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "afterpay_historical_acquisition_square",
+    "company_id": "afterpay",
+    "organisation_id": "square",
+    "relationship": "historical_acquisition",
+    "year": 2022,
+    "source_url": "https://en.wikipedia.org/wiki/Afterpay",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "airbnb_accelerator_ycombinator",
+    "company_id": "airbnb",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://www.ycombinator.com/companies",
+    "review_status": "official_directory"
+  },
+  {
+    "id": "algolia_accelerator_ycombinator",
+    "company_id": "algolia",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "amplitude_accelerator_ycombinator",
+    "company_id": "amplitude",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "androidinc_historical_acquisition_google",
+    "company_id": "androidinc",
+    "organisation_id": "google",
+    "relationship": "historical_acquisition",
+    "year": 2005,
+    "source_url": "https://en.wikipedia.org/wiki/Android_Inc.",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "anduril_investor_a16z",
+    "company_id": "anduril",
+    "organisation_id": "a16z",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "anduril_investor_thrivecapital",
+    "company_id": "anduril",
+    "organisation_id": "thrivecapital",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "annapurnalabs_historical_acquisition_amazon",
+    "company_id": "annapurnalabs",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2015,
+    "source_url": "https://en.wikipedia.org/wiki/Annapurna_Labs",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "arm_historical_acquisition_softbank",
+    "company_id": "arm",
+    "organisation_id": "softbank",
+    "relationship": "historical_acquisition",
+    "year": 2016,
+    "source_url": "https://en.wikipedia.org/wiki/ARM",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "audible_historical_acquisition_amazon",
+    "company_id": "audible",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2008,
+    "source_url": "https://en.wikipedia.org/wiki/Audible",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "auth0_historical_acquisition_okta",
+    "company_id": "auth0",
+    "organisation_id": "okta",
+    "relationship": "historical_acquisition",
+    "year": 2021,
+    "source_url": "https://en.wikipedia.org/wiki/Auth0",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "beatgames_historical_acquisition_meta",
+    "company_id": "beatgames",
+    "organisation_id": "meta",
+    "relationship": "historical_acquisition",
+    "year": 2019,
+    "source_url": "https://en.wikipedia.org/wiki/Beat_Games",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "beatselectronics_historical_acquisition_apple",
+    "company_id": "beatselectronics",
+    "organisation_id": "apple",
+    "relationship": "historical_acquisition",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/Beats_Electronics",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "beatsmusic_historical_acquisition_apple",
+    "company_id": "beatsmusic",
+    "organisation_id": "apple",
+    "relationship": "historical_acquisition",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/Beats_Music",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "behance_historical_acquisition_adobe",
+    "company_id": "behance",
+    "organisation_id": "adobe",
+    "relationship": "historical_acquisition",
+    "year": 2012,
+    "source_url": "https://en.wikipedia.org/wiki/Behance",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "benchling_accelerator_ycombinator",
+    "company_id": "benchling",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "billiontoone_accelerator_ycombinator",
+    "company_id": "billiontoone",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "bird_accelerator_ycombinator",
+    "company_id": "bird",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "bitbucket_historical_acquisition_atlassian",
+    "company_id": "bitbucket",
+    "organisation_id": "atlassian",
+    "relationship": "historical_acquisition",
+    "year": 2010,
+    "source_url": "https://en.wikipedia.org/wiki/Bitbucket",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "braintree_historical_acquisition_paypal",
+    "company_id": "braintree",
+    "organisation_id": "paypal",
+    "relationship": "historical_acquisition",
+    "year": 2013,
+    "source_url": "https://en.wikipedia.org/wiki/Braintree",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "brex_accelerator_ycombinator",
+    "company_id": "brex",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://www.ycombinator.com/companies",
+    "review_status": "official_directory"
+  },
+  {
+    "id": "bridge_historical_acquisition_stripe",
+    "company_id": "bridge",
+    "organisation_id": "stripe",
+    "relationship": "historical_acquisition",
+    "year": 2025,
+    "source_url": "https://en.wikipedia.org/wiki/Bridge",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "careem_historical_acquisition_uber",
+    "company_id": "careem",
+    "organisation_id": "uber",
+    "relationship": "historical_acquisition",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Careem",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "checkr_accelerator_ycombinator",
+    "company_id": "checkr",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "clever_accelerator_ycombinator",
+    "company_id": "clever",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "clipboardhealth_accelerator_ycombinator",
+    "company_id": "clipboardhealth",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "clubhouse_investor_a16z",
+    "company_id": "clubhouse",
+    "organisation_id": "a16z",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "cluely_investor_a16z",
+    "company_id": "cluely",
+    "organisation_id": "a16z",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://techcrunch.com/2025/06/20/cluely-a-startup-that-helps-cheat-on-everything-raises-15m-from-a16z/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "codecademy_accelerator_ycombinator",
+    "company_id": "codecademy",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "cognition_investor_foundersfund",
+    "company_id": "cognition",
+    "organisation_id": "foundersfund",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "coinbase_accelerator_ycombinator",
+    "company_id": "coinbase",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://www.ycombinator.com/companies",
+    "review_status": "official_directory"
+  },
+  {
+    "id": "coreos_accelerator_ycombinator",
+    "company_id": "coreos",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "coreos_historical_acquisition_redhat",
+    "company_id": "coreos",
+    "organisation_id": "redhat",
+    "relationship": "historical_acquisition",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/CoreOS",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "cruise_accelerator_ycombinator",
+    "company_id": "cruise",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "crusoe_investor_mubadalacapital",
+    "company_id": "crusoe",
+    "organisation_id": "mubadalacapital",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "daily_accelerator_ycombinator",
+    "company_id": "daily",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "darksky_historical_acquisition_apple",
+    "company_id": "darksky",
+    "organisation_id": "apple",
+    "relationship": "historical_acquisition",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Dark_Sky",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "deel_accelerator_ycombinator",
+    "company_id": "deel",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "deel_investor_a16z",
+    "company_id": "deel",
+    "organisation_id": "a16z",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "deepmind_historical_acquisition_google",
+    "company_id": "deepmind",
+    "organisation_id": "google",
+    "relationship": "historical_acquisition",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/DeepMind",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "deliveroo_historical_acquisition_doordash",
+    "company_id": "deliveroo",
+    "organisation_id": "doordash",
+    "relationship": "historical_acquisition",
+    "year": 2025,
+    "source_url": "https://en.wikipedia.org/wiki/Deliveroo",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "demandware_historical_acquisition_salesforce",
+    "company_id": "demandware",
+    "organisation_id": "salesforce",
+    "relationship": "historical_acquisition",
+    "year": 2016,
+    "source_url": "https://en.wikipedia.org/wiki/Demandware",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "docker_accelerator_ycombinator",
+    "company_id": "docker",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "doordash_accelerator_ycombinator",
+    "company_id": "doordash",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://www.ycombinator.com/companies",
+    "review_status": "official_directory"
+  },
+  {
+    "id": "doubleclick_historical_acquisition_google",
+    "company_id": "doubleclick",
+    "organisation_id": "google",
+    "relationship": "historical_acquisition",
+    "year": 2008,
+    "source_url": "https://en.wikipedia.org/wiki/DoubleClick",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "drchrono_accelerator_ycombinator",
+    "company_id": "drchrono",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "dropbox_accelerator_ycombinator",
+    "company_id": "dropbox",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://www.ycombinator.com/companies",
+    "review_status": "official_directory"
+  },
+  {
+    "id": "elevenlabs_investor_sequoia",
+    "company_id": "elevenlabs",
+    "organisation_id": "sequoia",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "equipmentshare_accelerator_ycombinator",
+    "company_id": "equipmentshare",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "exa_accelerator_ycombinator",
+    "company_id": "exa",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "exacttarget_historical_acquisition_salesforce",
+    "company_id": "exacttarget",
+    "organisation_id": "salesforce",
+    "relationship": "historical_acquisition",
+    "year": 2013,
+    "source_url": "https://en.wikipedia.org/wiki/ExactTarget",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "faire_accelerator_ycombinator",
+    "company_id": "faire",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "fireworksai_investor_indexventures",
+    "company_id": "fireworksai",
+    "organisation_id": "indexventures",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "fitbit_historical_parent_google",
+    "company_id": "fitbit",
+    "organisation_id": "google",
+    "relationship": "historical_parent",
+    "year": 2021,
+    "source_url": "https://en.wikipedia.org/wiki/Fitbit",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "fivestars_accelerator_ycombinator",
+    "company_id": "fivestars",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "fivetran_accelerator_ycombinator",
+    "company_id": "fivetran",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "flexport_accelerator_ycombinator",
+    "company_id": "flexport",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://www.ycombinator.com/companies",
+    "review_status": "official_directory"
+  },
+  {
+    "id": "flocksafety_accelerator_ycombinator",
+    "company_id": "flocksafety",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "front_accelerator_ycombinator",
+    "company_id": "front",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "geckorobotics_accelerator_ycombinator",
+    "company_id": "geckorobotics",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "ginkgobioworks_accelerator_ycombinator",
+    "company_id": "ginkgobioworks",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "giphy_historical_acquisition_meta",
+    "company_id": "giphy",
+    "organisation_id": "meta",
+    "relationship": "historical_acquisition",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Giphy",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "github_historical_acquisition_microsoft",
+    "company_id": "github",
+    "organisation_id": "microsoft",
+    "relationship": "historical_acquisition",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/GitHub",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "github_historical_parent_microsoft",
+    "company_id": "github",
+    "organisation_id": "microsoft",
+    "relationship": "historical_parent",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/GitHub",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "gitlab_accelerator_ycombinator",
+    "company_id": "gitlab",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://www.ycombinator.com/companies",
+    "review_status": "official_directory"
+  },
+  {
+    "id": "gitprime_accelerator_ycombinator",
+    "company_id": "gitprime",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "gitprime_historical_acquisition_pluralsight",
+    "company_id": "gitprime",
+    "organisation_id": "pluralsight",
+    "relationship": "historical_acquisition",
+    "year": 2019,
+    "source_url": "https://en.wikipedia.org/wiki/GitPrime",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "go1_accelerator_ycombinator",
+    "company_id": "go1",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "goatgroup_accelerator_ycombinator",
+    "company_id": "goatgroup",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "google_historical_parent_alphabet",
+    "company_id": "google",
+    "organisation_id": "alphabet",
+    "relationship": "historical_parent",
+    "year": 2015,
+    "source_url": "https://en.wikipedia.org/wiki/Google",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "groww_accelerator_ycombinator",
+    "company_id": "groww",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "grubmarket_accelerator_ycombinator",
+    "company_id": "grubmarket",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "gusto_accelerator_ycombinator",
+    "company_id": "gusto",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "hashicorp_historical_parent_ibm",
+    "company_id": "hashicorp",
+    "organisation_id": "ibm",
+    "relationship": "historical_parent",
+    "year": 2024,
+    "source_url": "https://en.wikipedia.org/wiki/HashiCorp",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "heap_accelerator_ycombinator",
+    "company_id": "heap",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "helionenergy_accelerator_ycombinator",
+    "company_id": "helionenergy",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "hellosign_accelerator_ycombinator",
+    "company_id": "hellosign",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "hellosign_historical_acquisition_dropbox",
+    "company_id": "hellosign",
+    "organisation_id": "dropbox",
+    "relationship": "historical_acquisition",
+    "year": 2019,
+    "source_url": "https://en.wikipedia.org/wiki/HelloSign",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "heroku_accelerator_ycombinator",
+    "company_id": "heroku",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "heroku_historical_parent_salesforce",
+    "company_id": "heroku",
+    "organisation_id": "salesforce",
+    "relationship": "historical_parent",
+    "year": 2010,
+    "source_url": "https://en.wikipedia.org/wiki/Heroku",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "honey_historical_acquisition_paypal",
+    "company_id": "honey",
+    "organisation_id": "paypal",
+    "relationship": "historical_acquisition",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Honey",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "imdb_historical_acquisition_amazon",
+    "company_id": "imdb",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 1998,
+    "source_url": "https://en.wikipedia.org/wiki/IMDb",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "informatica_historical_acquisition_salesforce",
+    "company_id": "informatica",
+    "organisation_id": "salesforce",
+    "relationship": "historical_acquisition",
+    "year": 2025,
+    "source_url": "https://en.wikipedia.org/wiki/Informatica",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "instacart_accelerator_ycombinator",
+    "company_id": "instacart",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "instagram_historical_parent_meta",
+    "company_id": "instagram",
+    "organisation_id": "meta",
+    "relationship": "historical_parent",
+    "year": 2012,
+    "source_url": "https://en.wikipedia.org/wiki/Instagram",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "isomorphiclabs_investor_sequoia",
+    "company_id": "isomorphiclabs",
+    "organisation_id": "sequoia",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "jeeves_accelerator_ycombinator",
+    "company_id": "jeeves",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "kalshi_accelerator_ycombinator",
+    "company_id": "kalshi",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "kalshi_investor_sequoia",
+    "company_id": "kalshi",
+    "organisation_id": "sequoia",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "kivasystems_historical_acquisition_amazon",
+    "company_id": "kivasystems",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2012,
+    "source_url": "https://en.wikipedia.org/wiki/Kiva_Systems",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "legora_accelerator_ycombinator",
+    "company_id": "legora",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "lever_accelerator_ycombinator",
+    "company_id": "lever",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "linkedin_historical_parent_microsoft",
+    "company_id": "linkedin",
+    "organisation_id": "microsoft",
+    "relationship": "historical_parent",
+    "year": 2016,
+    "source_url": "https://en.wikipedia.org/wiki/LinkedIn",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "looker_historical_acquisition_google",
+    "company_id": "looker",
+    "organisation_id": "google",
+    "relationship": "historical_acquisition",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Looker",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "loom_historical_acquisition_atlassian",
+    "company_id": "loom",
+    "organisation_id": "atlassian",
+    "relationship": "historical_acquisition",
+    "year": 2023,
+    "source_url": "https://en.wikipedia.org/wiki/Loom",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "lovable_investor_menloventures",
+    "company_id": "lovable",
+    "organisation_id": "menloventures",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "machinezone_accelerator_ycombinator",
+    "company_id": "machinezone",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "macromedia_historical_acquisition_adobe",
+    "company_id": "macromedia",
+    "organisation_id": "adobe",
+    "relationship": "historical_acquisition",
+    "year": 2005,
+    "source_url": "https://en.wikipedia.org/wiki/Macromedia",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "magento_historical_acquisition_adobe",
+    "company_id": "magento",
+    "organisation_id": "adobe",
+    "relationship": "historical_acquisition",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/Magento",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "mandiant_historical_acquisition_google",
+    "company_id": "mandiant",
+    "organisation_id": "google",
+    "relationship": "historical_acquisition",
+    "year": 2022,
+    "source_url": "https://en.wikipedia.org/wiki/Mandiant",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "marketo_historical_acquisition_adobe",
+    "company_id": "marketo",
+    "organisation_id": "adobe",
+    "relationship": "historical_acquisition",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/Marketo",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "matterport_accelerator_ycombinator",
+    "company_id": "matterport",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "meesho_accelerator_ycombinator",
+    "company_id": "meesho",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "mercor_investor_sapphireventures",
+    "company_id": "mercor",
+    "organisation_id": "sapphireventures",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "mgm_historical_acquisition_amazon",
+    "company_id": "mgm",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2022,
+    "source_url": "https://en.wikipedia.org/wiki/MGM",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "mistral_investor_eqt",
+    "company_id": "mistral",
+    "organisation_id": "eqt",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "mixpanel_accelerator_ycombinator",
+    "company_id": "mixpanel",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "mobileye_historical_acquisition_intel",
+    "company_id": "mobileye",
+    "organisation_id": "intel",
+    "relationship": "historical_acquisition",
+    "year": 2017,
+    "source_url": "https://en.wikipedia.org/wiki/Mobileye",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "modernhealth_accelerator_ycombinator",
+    "company_id": "modernhealth",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "moderntreasury_accelerator_ycombinator",
+    "company_id": "moderntreasury",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "mojang_historical_parent_microsoft",
+    "company_id": "mojang",
+    "organisation_id": "microsoft",
+    "relationship": "historical_parent",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/Mojang_Studios",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "momentus_accelerator_ycombinator",
+    "company_id": "momentus",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "moovit_historical_acquisition_intel",
+    "company_id": "moovit",
+    "organisation_id": "intel",
+    "relationship": "historical_acquisition",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Moovit",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "mulesoft_historical_acquisition_salesforce",
+    "company_id": "mulesoft",
+    "organisation_id": "salesforce",
+    "relationship": "historical_acquisition",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/MuleSoft",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "nestlabs_historical_acquisition_google",
+    "company_id": "nestlabs",
+    "organisation_id": "google",
+    "relationship": "historical_acquisition",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/Nest_Labs",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "newfront_accelerator_ycombinator",
+    "company_id": "newfront",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "nokiadevicesandservices_historical_acquisition_microsoft",
+    "company_id": "nokiadevicesandservices",
+    "organisation_id": "microsoft",
+    "relationship": "historical_acquisition",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/Nokia_Devices_and_Services",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "notion_investor_sequoia",
+    "company_id": "notion",
+    "organisation_id": "sequoia",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "nowports_accelerator_ycombinator",
+    "company_id": "nowports",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "nuancecommunications_historical_acquisition_microsoft",
+    "company_id": "nuancecommunications",
+    "organisation_id": "microsoft",
+    "relationship": "historical_acquisition",
+    "year": 2022,
+    "source_url": "https://en.wikipedia.org/wiki/Nuance_Communications",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "nurx_accelerator_ycombinator",
+    "company_id": "nurx",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "oculusvr_historical_acquisition_meta",
+    "company_id": "oculusvr",
+    "organisation_id": "meta",
+    "relationship": "historical_acquisition",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/Oculus_VR",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "odeko_accelerator_ycombinator",
+    "company_id": "odeko",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "oklo_accelerator_ycombinator",
+    "company_id": "oklo",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "onemedical_historical_acquisition_amazon",
+    "company_id": "onemedical",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2023,
+    "source_url": "https://en.wikipedia.org/wiki/One_Medical",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "opensea_accelerator_ycombinator",
+    "company_id": "opensea",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "opensea_investor_paradigm",
+    "company_id": "opensea",
+    "organisation_id": "paradigm",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "opentrons_accelerator_ycombinator",
+    "company_id": "opentrons",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "optimizely_accelerator_ycombinator",
+    "company_id": "optimizely",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "outschool_accelerator_ycombinator",
+    "company_id": "outschool",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "pagerduty_accelerator_ycombinator",
+    "company_id": "pagerduty",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "paystack_accelerator_ycombinator",
+    "company_id": "paystack",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "paystack_historical_acquisition_stripe",
+    "company_id": "paystack",
+    "organisation_id": "stripe",
+    "relationship": "historical_acquisition",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Paystack",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "perplexity_investor_accel",
+    "company_id": "perplexity",
+    "organisation_id": "accel",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "pillpack_historical_acquisition_amazon",
+    "company_id": "pillpack",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/PillPack",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "plangrid_accelerator_ycombinator",
+    "company_id": "plangrid",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "plangrid_historical_acquisition_autodesk",
+    "company_id": "plangrid",
+    "organisation_id": "autodesk",
+    "relationship": "historical_acquisition",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/PlanGrid",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "podium_accelerator_ycombinator",
+    "company_id": "podium",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "postmates_historical_acquisition_uber",
+    "company_id": "postmates",
+    "organisation_id": "uber",
+    "relationship": "historical_acquisition",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Postmates",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "presto_accelerator_ycombinator",
+    "company_id": "presto",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "proxy_accelerator_ycombinator",
+    "company_id": "proxy",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "ramp_investor_dragoneerinvestmentgroup",
+    "company_id": "ramp",
+    "organisation_id": "dragoneerinvestmentgroup",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "rappi_accelerator_ycombinator",
+    "company_id": "rappi",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "razorpay_accelerator_ycombinator",
+    "company_id": "razorpay",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "reddit_accelerator_ycombinator",
+    "company_id": "reddit",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://www.ycombinator.com/companies",
+    "review_status": "official_directory"
+  },
+  {
+    "id": "redhat_historical_parent_ibm",
+    "company_id": "redhat",
+    "organisation_id": "ibm",
+    "relationship": "historical_parent",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/Red_Hat",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "replit_accelerator_ycombinator",
+    "company_id": "replit",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "rigetticomputing_accelerator_ycombinator",
+    "company_id": "rigetticomputing",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "ring_historical_acquisition_amazon",
+    "company_id": "ring",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/Ring",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "riotgames_historical_parent_tencent",
+    "company_id": "riotgames",
+    "organisation_id": "tencent",
+    "relationship": "historical_parent",
+    "year": 2015,
+    "source_url": "https://en.wikipedia.org/wiki/Riot_Games",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "rippling_accelerator_ycombinator",
+    "company_id": "rippling",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "rippling_investor_coatue",
+    "company_id": "rippling",
+    "organisation_id": "coatue",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "scaleai_accelerator_ycombinator",
+    "company_id": "scaleai",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "scaleai_investor_meta",
+    "company_id": "scaleai",
+    "organisation_id": "meta",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "scribd_accelerator_ycombinator",
+    "company_id": "scribd",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "segment_accelerator_ycombinator",
+    "company_id": "segment",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "segment_historical_parent_twilio",
+    "company_id": "segment",
+    "organisation_id": "twilio",
+    "relationship": "historical_parent",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Segment_(company)",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "sendgrid_historical_parent_twilio",
+    "company_id": "sendgrid",
+    "organisation_id": "twilio",
+    "relationship": "historical_parent",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/SendGrid",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "sendwave_accelerator_ycombinator",
+    "company_id": "sendwave",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "shazam_historical_parent_apple",
+    "company_id": "shazam",
+    "organisation_id": "apple",
+    "relationship": "historical_parent",
+    "year": 2018,
+    "source_url": "https://en.wikipedia.org/wiki/Shazam_(music_app)",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "shieldai_investor_blackstone",
+    "company_id": "shieldai",
+    "organisation_id": "blackstone",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "shipbob_accelerator_ycombinator",
+    "company_id": "shipbob",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "sierra_investor_greenoaks",
+    "company_id": "sierra",
+    "organisation_id": "greenoaks",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "sierra_investor_lightspeedventurepartners",
+    "company_id": "sierra",
+    "organisation_id": "lightspeedventurepartners",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "singlestore_accelerator_ycombinator",
+    "company_id": "singlestore",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "siriinc_historical_acquisition_apple",
+    "company_id": "siriinc",
+    "organisation_id": "apple",
+    "relationship": "historical_acquisition",
+    "year": 2010,
+    "source_url": "https://en.wikipedia.org/wiki/Siri_Inc.",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "skype_historical_acquisition_microsoft",
+    "company_id": "skype",
+    "organisation_id": "microsoft",
+    "relationship": "historical_acquisition",
+    "year": 2011,
+    "source_url": "https://en.wikipedia.org/wiki/Skype",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "slack_historical_parent_salesforce",
+    "company_id": "slack",
+    "organisation_id": "salesforce",
+    "relationship": "historical_parent",
+    "year": 2020,
+    "source_url": "https://en.wikipedia.org/wiki/Slack_Technologies",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "slash_accelerator_ycombinator",
+    "company_id": "slash",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "smartasset_accelerator_ycombinator",
+    "company_id": "smartasset",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "stokespace_accelerator_ycombinator",
+    "company_id": "stokespace",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "stripe_accelerator_ycombinator",
+    "company_id": "stripe",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "stripe_investor_a16z",
+    "company_id": "stripe",
+    "organisation_id": "a16z",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "supabase_accelerator_ycombinator",
+    "company_id": "supabase",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "supabase_investor_gic",
+    "company_id": "supabase",
+    "organisation_id": "gic",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "tableau_historical_acquisition_salesforce",
+    "company_id": "tableau",
+    "organisation_id": "salesforce",
+    "relationship": "historical_acquisition",
+    "year": 2019,
+    "source_url": "https://en.wikipedia.org/wiki/Tableau",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "theathletic_accelerator_ycombinator",
+    "company_id": "theathletic",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "tidal_historical_acquisition_square",
+    "company_id": "tidal",
+    "organisation_id": "square",
+    "relationship": "historical_acquisition",
+    "year": 2021,
+    "source_url": "https://en.wikipedia.org/wiki/Tidal",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "tovala_accelerator_ycombinator",
+    "company_id": "tovala",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "tractian_accelerator_ycombinator",
+    "company_id": "tractian",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "trello_historical_acquisition_atlassian",
+    "company_id": "trello",
+    "organisation_id": "atlassian",
+    "relationship": "historical_acquisition",
+    "year": 2017,
+    "source_url": "https://en.wikipedia.org/wiki/Trello",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "truebill_accelerator_ycombinator",
+    "company_id": "truebill",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "twitch_accelerator_ycombinator",
+    "company_id": "twitch",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "twitch_historical_parent_amazon",
+    "company_id": "twitch",
+    "organisation_id": "amazon",
+    "relationship": "historical_parent",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/Twitch_(service)",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "vanta_accelerator_ycombinator",
+    "company_id": "vanta",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://getleadwave.io/y-combinator-companies",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "vanta_investor_wellingtonmanagement",
+    "company_id": "vanta",
+    "organisation_id": "wellingtonmanagement",
+    "relationship": "investor",
+    "year": null,
+    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "wavemobilemoney_accelerator_ycombinator",
+    "company_id": "wavemobilemoney",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "waze_historical_parent_google",
+    "company_id": "waze",
+    "organisation_id": "google",
+    "relationship": "historical_parent",
+    "year": 2013,
+    "source_url": "https://en.wikipedia.org/wiki/Waze",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "wb_historical_acquisition_coreweave",
+    "company_id": "wb",
+    "organisation_id": "coreweave",
+    "relationship": "historical_acquisition",
+    "year": 2025,
+    "source_url": "https://en.wikipedia.org/wiki/W&B",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "weave_accelerator_ycombinator",
+    "company_id": "weave",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "webflow_accelerator_ycombinator",
+    "company_id": "webflow",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "weebly_accelerator_ycombinator",
+    "company_id": "weebly",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "wepay_accelerator_ycombinator",
+    "company_id": "wepay",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "whatnot_accelerator_ycombinator",
+    "company_id": "whatnot",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "whatsapp_historical_parent_meta",
+    "company_id": "whatsapp",
+    "organisation_id": "meta",
+    "relationship": "historical_parent",
+    "year": 2014,
+    "source_url": "https://en.wikipedia.org/wiki/WhatsApp",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "wholefoodsmarket_historical_acquisition_amazon",
+    "company_id": "wholefoodsmarket",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2017,
+    "source_url": "https://en.wikipedia.org/wiki/Whole_Foods_Market",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "wolt_historical_acquisition_doordash",
+    "company_id": "wolt",
+    "organisation_id": "doordash",
+    "relationship": "historical_acquisition",
+    "year": 2022,
+    "source_url": "https://en.wikipedia.org/wiki/Wolt",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "youtube_historical_parent_google",
+    "company_id": "youtube",
+    "organisation_id": "google",
+    "relationship": "historical_parent",
+    "year": 2006,
+    "source_url": "https://en.wikipedia.org/wiki/YouTube",
+    "review_status": "needs_review"
+  },
+  {
+    "id": "zapier_accelerator_ycombinator",
+    "company_id": "zapier",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  },
+  {
+    "id": "zappos_historical_acquisition_amazon",
+    "company_id": "zappos",
+    "organisation_id": "amazon",
+    "relationship": "historical_acquisition",
+    "year": 2009,
+    "source_url": "https://en.wikipedia.org/wiki/Zappos",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "zenimaxmedia_historical_acquisition_microsoft",
+    "company_id": "zenimaxmedia",
+    "organisation_id": "microsoft",
+    "relationship": "historical_acquisition",
+    "year": 2021,
+    "source_url": "https://en.wikipedia.org/wiki/ZeniMax_Media",
+    "review_status": "candidate_needs_review"
+  },
+  {
+    "id": "zepto_accelerator_ycombinator",
+    "company_id": "zepto",
+    "organisation_id": "ycombinator",
+    "relationship": "accelerator",
+    "year": null,
+    "source_url": "https://eqvista.com/top-100-y-combinator-companies/",
+    "review_status": "secondary_portfolio_list"
+  }
+]

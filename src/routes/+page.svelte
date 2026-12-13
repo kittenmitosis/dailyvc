@@ -1,4 +1,5 @@
 <script lang='ts'>
+import { goto } from "$app/navigation";
 import Date from "#lib/components/Date.svelte";
 import Big from "#lib/components/Big.svelte";
 import Slideshow from "#lib/components/Slideshow.svelte";
@@ -37,7 +38,7 @@ function mouseMove(event: MouseEvent){
 <h1> DailyVC</h1>
 <p id="tagline">Billion-dollar valuations, coorperate frauds and forgotten startups, test your knowledge of business with daily challenges.  </p>
 <p id="tagline">Hover on some of the orange rectangles below to see what sort of questions you'll answer </p>
-<button>Play today's game</button>
+<button onclick={() => { goto("/play")}}> Play today's game</button>
 <Slideshow />
 <div class="attributions-container">
 <ImageCreditsFooter/>

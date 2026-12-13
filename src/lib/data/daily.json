@@ -1,0 +1,16 @@
+[
+   
+  {
+    "id": "13-12-2026",
+    "date":"13",
+    "month":"12",
+    "year":"2026",
+    "questions":[
+        {"id":1,
+        "type":"valuation",
+        "companies":["cluely","ramp"],
+        "answer": "cluely"
+    }
+    ]
+  }
+]
