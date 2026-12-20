@@ -28,6 +28,7 @@ let founderAnswerCorrect = $state(false)
 let vcAnswerCorrect = $state(false)
 let countryAnswerCorrect = $state(false)
 let ipoYearAnswerCorrect = $state(false)
+let employeeCountAnswerCorrect = $state(false)
 let chronologicalAnswerCorrect = $state(false)
 let conglomerateAnswerCorrect = $state(false)
 let chronologicalOrder = $state<string[]>([])
@@ -47,6 +48,7 @@ let founderInput: HTMLInputElement | null = $state(null)
 let vcInput: HTMLInputElement | null = $state(null)
 let countryInput: HTMLInputElement | null = $state(null)
 let ipoYearInput: HTMLInputElement | null = $state(null)
+let employeeCountInput: HTMLInputElement | null = $state(null)
 
 type VcCompanyResult = {
     valid: boolean
@@ -168,6 +170,14 @@ let ipoYearCompany = $derived(
         ? companies.find((company) => company.id === q.company)
         : undefined
 )
+let employeeCountCompany = $derived(
+    q?.type === "employee_count"
+        ? companies.find((company) => company.id === q.company)
+        : undefined
+)
+let employeeCountInfo = $derived(
+    employeeCountCompany ? getEmployeeCountData(employeeCountCompany.id) : undefined
+)
 let countryRegion = $derived(
     countryCompany?.country_of_origin
         ? countryRegions.regions.find((region) => region.code === countryCompany.country_of_origin)
@@ -199,6 +209,20 @@ function checkIpoYearAnswer(){
         score += 1
     }
 }
+function checkEmployeeCountAnswer(){
+    if (!employeeCountInput || q.type !== "employee_count" || !employeeCountInfo){
+        return
+    }
+
+    const response = employeeCountInput.valueAsNumber
+    const tolerancePercent = q.tolerance_percent ?? 10
+    employeeCountAnswerCorrect = Number.isFinite(response)
+        && Math.abs(response - employeeCountInfo.value) <= employeeCountInfo.value * tolerancePercent / 100
+    answerState = true
+    if (employeeCountAnswerCorrect){
+        score += 1
+    }
+}
 function checkFounderAnswer(){
     if (!founderInput){
         return
@@ -219,6 +243,22 @@ function checkFounderAnswer(){
 }
 function isRecord(value: unknown): value is Record<string, unknown>{
     return typeof value === 'object' && value !== null
+}
+function getEmployeeCountData(companyId: string){
+    const company = companies.find((candidate) => candidate.id === companyId)
+    const employeeCount: unknown = company?.employee_count
+    if (!isRecord(employeeCount)
+        || typeof employeeCount.value !== "number"
+        || typeof employeeCount.as_of !== "string"
+        || typeof employeeCount.source_url !== "string"){
+        return undefined
+    }
+
+    return {
+        value: employeeCount.value,
+        as_of: employeeCount.as_of,
+        source_url: employeeCount.source_url
+    }
 }
 function getCompanyImage(companyId: string){
     const companyImageData: unknown = companyImages.get(companyId)
@@ -519,6 +559,7 @@ function nextQuestion(){
     vcAnswerCorrect = false
     countryAnswerCorrect = false
     ipoYearAnswerCorrect = false
+    employeeCountAnswerCorrect = false
     chronologicalAnswerCorrect = false
     conglomerateAnswerCorrect = false
     conglomerateAssignments = {}
@@ -553,6 +594,9 @@ async function focusQuestionInput(){
     }
     else if (q.type === "ipo_year"){
         ipoYearInput?.focus()
+    }
+    else if (q.type === "employee_count"){
+        employeeCountInput?.focus()
     }
 }
 
@@ -897,15 +941,23 @@ function getOrdinalEnding(day:number): string {
                                     <button onkeydown={handleValuationKeydown} class={ (selected === q.companies[0]) ? (q.companies[0] === a ? "correct" : "incorrect") : ""}  onclick={() => { checkAnswer(q.companies[0]);}}>{capitaliseFirstLetter(q.companies[0])}</button>
                                     <button onkeydown={handleValuationKeydown} class={( (selected === q.companies[1])) ? (q.companies[1] === a ? "correct" : "incorrect") : ""}  onclick={() => { checkAnswer(q.companies[1]);}}>{capitaliseFirstLetter(q.companies[1])}</button>
                                 </section>
-                                {#if selected}
-                                        <p class="info">{capitaliseFirstLetter(companyValuations[0].id)} had a total valuation of ${shortNumber(companyValuations[0].value_usd)} as of {dashedDateToWordedDate(companyValuations[0].as_of)}, wheras {capitaliseFirstLetter(companyValuations[1].id)} had a total valuation of ${shortNumber(companyValuations[1].value_usd)} as of {dashedDateToWordedDate(companyValuations[1].as_of)}</p>
+                                {#if selected && companyValuations && companyValuations.length >= 2}
+                                        <p class="info">
+                                                {capitaliseFirstLetter(companyValuations[0].id)} had a total valuation of ${shortNumber(companyValuations[0].value_usd)} as of {dashedDateToWordedDate(companyValuations[0].as_of)}, whereas {capitaliseFirstLetter(companyValuations[1].id)} had a total valuation of ${shortNumber(companyValuations[1].value_usd)} as of {dashedDateToWordedDate(companyValuations[1].as_of)}.
+                                        </p>
+                                        <p class="valuation-sources">
+                                                Sources:
+                                                <a href={companyValuations[0].source_url} target="_blank" rel="noopener noreferrer">{capitaliseFirstLetter(companyValuations[0].id)}</a>
+                                                ·
+                                                <a href={companyValuations[1].source_url} target="_blank" rel="noopener noreferrer">{capitaliseFirstLetter(companyValuations[1].id)}</a>
+                                        </p>
                                         <button onclick={nextQuestion}>Next Question</button>
                                         {/if}
                         {/if}
 
                         {#if q.type === "revenue"}
                                 <h1 id="question-title">Guess the revenue of {q.company}, {q.year} (USD)</h1>
-                                <input type="number" min="0" step="1" inputmode="numeric" bind:this={revenueInput} onkeydown={(event) => handleAnswerKeydown(event, checkRevenueAnswer)} class:incorrect={answerState && !revenueAnswerCorrect} />
+                                <input type="number" min="0" step="1" inputmode="numeric" bind:this={revenueInput} onkeydown={(event) => handleAnswerKeydown(event, checkRevenueAnswer)} class:correct={answerState && revenueAnswerCorrect} class:incorrect={answerState && !revenueAnswerCorrect} />
                                 <p>Your answer is accepted if it is within $10,000,000 of the actual revenue.</p>
                                 {#if !answerState}
                                 <button onclick={checkRevenueAnswer}>Enter</button>
@@ -931,6 +983,7 @@ function getOrdinalEnding(day:number): string {
                                                 inputmode="numeric"
                                                 bind:this={ipoYearInput}
                                                 onkeydown={(event) => handleAnswerKeydown(event, checkIpoYearAnswer)}
+                                                class:correct={answerState && ipoYearAnswerCorrect}
                                                 class:incorrect={answerState && !ipoYearAnswerCorrect}
                                         />
                                         <p>A guess within 5 years of the IPO year is accepted.</p>
@@ -948,13 +1001,44 @@ function getOrdinalEnding(day:number): string {
                                         <button onclick={nextQuestion}>Next Question</button>
                                 {/if}
                         {/if}
+                        {#if q.type === "employee_count"}
+                                {#if employeeCountCompany && employeeCountInfo}
+                                        <h1 id="question-title">How many employees does {employeeCountCompany.name} have?</h1>
+                                        <input
+                                                type="number"
+                                                min="0"
+                                                step="1"
+                                                inputmode="numeric"
+                                                bind:this={employeeCountInput}
+                                                onkeydown={(event) => handleAnswerKeydown(event, checkEmployeeCountAnswer)}
+                                                class:correct={answerState && employeeCountAnswerCorrect}
+                                                class:incorrect={answerState && !employeeCountAnswerCorrect}
+                                        />
+                                        <p>Guesses within {q.tolerance_percent ?? 10}% are accepted.</p>
+                                        {#if !answerState}
+                                                <button onclick={checkEmployeeCountAnswer}>Enter</button>
+                                        {:else}
+                                                <p class="info">
+                                                        {employeeCountCompany.name} had an estimated {employeeCountInfo.value.toLocaleString()} employees as of {dashedDateToWordedDate(employeeCountInfo.as_of)}.
+                                                        {employeeCountAnswerCorrect ? "Your guess is within the accepted margin." : ""}
+                                                </p>
+                                                <p class="answer-sources">
+                                                        Source: <a href={employeeCountInfo.source_url} target="_blank" rel="noopener noreferrer">employee-count estimate</a>
+                                                </p>
+                                                <button onclick={nextQuestion}>Next Question</button>
+                                        {/if}
+                                {:else}
+                                        <p class="info">Employee-count information for this company is unavailable.</p>
+                                        <button onclick={nextQuestion}>Next Question</button>
+                                {/if}
+                        {/if}
 
                         {#if q.type === "founders"}
                                 {#if founderCompany && founderCompany.founders.length > 0}
                                         <h1 id="question-title">
                                                 {founderCompany.founders.length === 1 ? "Name the founder of" : "Name a founder of"} {founderCompany.name}
                                         </h1>
-                                        <input bind:this={founderInput} onkeydown={(event) => handleAnswerKeydown(event, checkFounderAnswer)} class:incorrect={answerState && !founderAnswerCorrect} />
+                                        <input bind:this={founderInput} onkeydown={(event) => handleAnswerKeydown(event, checkFounderAnswer)} class:correct={answerState && founderAnswerCorrect} class:incorrect={answerState && !founderAnswerCorrect} />
                                         {#if !answerState}
                                                 <button onclick={checkFounderAnswer}>Enter</button>
                                         {:else}
@@ -976,6 +1060,7 @@ function getOrdinalEnding(day:number): string {
                                     bind:this={vcInput}
                                     onkeydown={(event) => handleAnswerKeydown(event, checkVcCompanyAnswer)}
                                     readonly={isCheckingVcAnswer || answerState}
+                                    class:correct={answerState && vcAnswerCorrect}
                                     class:incorrect={answerState && !vcAnswerCorrect}
                                 />
                                 {#if !answerState}
@@ -997,7 +1082,7 @@ function getOrdinalEnding(day:number): string {
                         {#if q.type === "country"}
                                 {#if countryCompany && countryCompany.country_of_origin && countryRegion}
                                         <h1 id="question-title">Which country or region is {countryCompany.name} from?</h1>
-                                        <input bind:this={countryInput} onkeydown={(event) => handleAnswerKeydown(event, checkCountryAnswer)} class:incorrect={answerState && !countryAnswerCorrect} />
+                                        <input bind:this={countryInput} onkeydown={(event) => handleAnswerKeydown(event, checkCountryAnswer)} class:correct={answerState && countryAnswerCorrect} class:incorrect={answerState && !countryAnswerCorrect} />
                                         {#if !answerState}
                                                 <button onclick={checkCountryAnswer}>Enter</button>
                                         {:else}
@@ -1179,6 +1264,7 @@ function getOrdinalEnding(day:number): string {
 .country,
 .conglomerate,
 .ipo_year,
+.employee_count,
 .chronological{
     display: flex;
     flex-direction: column;
@@ -1204,17 +1290,50 @@ function getOrdinalEnding(day:number): string {
     border-radius: 10px;
     border: 1px solid #e0e0e0;    
     box-shadow: inset 0px 0px 5px rgba(255, 255, 255, 0.621);
+    position: relative;
+    z-index: 2147483647;
 
 }
+.valuation-sources{
+    color: #5d6470;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.82rem;
+    margin: -2px 0 8px;
+}
+.answer-sources{
+    color: #5d6470;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    gap: 6px;
+    margin: -2px 0 8px;
+}
+.answer-sources a{
+    color: #9c4a20;
+}
+.valuation-sources a{
+    color: #9c4a20;
+}
+:global(:root){
+    --quiz-correct-background: #32825b;
+    --quiz-correct-color: #03140c;
+    --quiz-incorrect-background: #efc3bf;
+    --quiz-incorrect-color: #7c4540;
+    --quiz-incorrect-border: #d9948f;
+}
 .incorrect{
-        background-color: rgb(191, 21, 21);
+        background-color: var(--quiz-incorrect-background);
+        border-color: var(--quiz-incorrect-border);
         box-shadow: inset 0px 2px 4px rgba(255, 255, 255, 0.1);
-        color: #611010;
+        color: var(--quiz-incorrect-color);
 
 }
 .correct{
-    background-color:#32825b ;
-    color:#03140c;
+    background-color: var(--quiz-correct-background);
+    border-color: #236542;
+    color: var(--quiz-correct-color);
 }
 .two-select > *{
     display: inline-block;
@@ -1350,14 +1469,14 @@ function getOrdinalEnding(day:number): string {
     cursor: grabbing;
 }
 .conglomerate-chip.correct-placement{
-    background: #edf7f0;
-    border-color: #a9d2b4;
-    color: #245c34;
+    background: var(--quiz-correct-background);
+    border-color: #236542;
+    color: var(--quiz-correct-color);
 }
 .conglomerate-chip.incorrect-placement{
-    background: #fff1ef;
-    border-color: #e8b6ae;
-    color: #8d3529;
+    background: var(--quiz-incorrect-background);
+    border-color: var(--quiz-incorrect-border);
+    color: var(--quiz-incorrect-color);
 }
 .chronological-list{
     display: grid;
@@ -1553,7 +1672,9 @@ function getOrdinalEnding(day:number): string {
     text-align: center;
 }
 .ipo_year input,
-.ipo_year button{
+.ipo_year button,
+.employee_count input,
+.employee_count button{
     box-sizing: border-box;
     width: 100%;
 }

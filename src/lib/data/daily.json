@@ -41,6 +41,11 @@
            "type":"ipo_year",
            "company":"airbnb",
            "answer":2020
+    },
+              {"id":9,
+           "type":"employee_count",
+           "company":"airbnb",
+           "tolerance_percent":10
     }
     ]
   }
