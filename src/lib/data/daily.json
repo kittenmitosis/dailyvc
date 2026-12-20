@@ -8,13 +8,29 @@
     "questions":[
         {"id":1,
         "type":"valuation",
-        "companies":["cluely","ramp"],
+        "companies":["cluely","tesla"],
          "answer": "cluely"
     },
-           {"id":2,
-        "type":"valuation",
-        "companies":["hackclub","tesla"],
-         "answer": "tesla"
+           {"id":2, 
+        "type":"revenue",
+        "company":"spacex",
+        "year":2025
+    },
+           {"id":3,
+        "type":"founders",
+        "company":"cluely"
+    },
+           {"id":4,
+        "type":"vc_company"
+    },
+           {"id":5,
+        "type":"country",
+        "company":"cluely"
+    },
+           {"id":6,
+        "type":"chronological",
+        "companies":["airbnb","tesla","netflix","apple"],
+        "answer":["apple","netflix","tesla","airbnb"]
     }
     ]
   }

@@ -84,18 +84,6 @@
     "note": "Peak according to cited compilation, not independently recalculated from shares outstanding."
   },
   {
-    "id": "baseten",
-    "company_id": "baseten",
-    "value_usd": 30000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
     "id": "blueorigin",
     "company_id": "blueorigin",
     "value_usd": 140000000000,
@@ -252,30 +240,6 @@
     "note": null
   },
   {
-    "id": "crusoe",
-    "company_id": "crusoe",
-    "value_usd": 31000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
-    "id": "cyera",
-    "company_id": "cyera",
-    "value_usd": 12000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
     "id": "databricks",
     "company_id": "databricks",
     "value_usd": 190000000000,
@@ -336,33 +300,9 @@
     "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
   },
   {
-    "id": "etched",
-    "company_id": "etched",
-    "value_usd": 21000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
     "id": "figureai",
     "company_id": "figureai",
     "value_usd": 39000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
-    "id": "fireworksai",
-    "company_id": "fireworksai",
-    "value_usd": 18000000000,
     "as_of": "2026-12-09",
     "metric": "reported_private_valuation",
     "peak_confirmed": false,
@@ -516,18 +456,6 @@
     "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
   },
   {
-    "id": "mercor",
-    "company_id": "mercor",
-    "value_usd": 20000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
     "id": "meta",
     "company_id": "meta",
     "value_usd": 2180000000000,
@@ -555,18 +483,6 @@
     "id": "mistral",
     "company_id": "mistral",
     "value_usd": 24000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
-    "id": "moonshotai",
-    "company_id": "moonshotai",
-    "value_usd": 50000000000,
     "as_of": "2026-12-09",
     "metric": "reported_private_valuation",
     "peak_confirmed": false,
@@ -708,42 +624,6 @@
     "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
   },
   {
-    "id": "poolside",
-    "company_id": "poolside",
-    "value_usd": 13000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
-    "id": "ramp",
-    "company_id": "ramp",
-    "value_usd": 62000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
-    "id": "reflectionai",
-    "company_id": "reflectionai",
-    "value_usd": 25000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
     "id": "revolut",
     "company_id": "revolut",
     "value_usd": 115000000000,
@@ -840,18 +720,6 @@
     "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
   },
   {
-    "id": "skildai",
-    "company_id": "skildai",
-    "value_usd": 14000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
     "id": "solyndra",
     "company_id": "solyndra",
     "value_usd": 791000000,
@@ -924,18 +792,6 @@
     "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
   },
   {
-    "id": "temporaltechnologies",
-    "company_id": "temporaltechnologies",
-    "value_usd": 13000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
-  },
-  {
     "id": "tesla",
     "company_id": "tesla",
     "value_usd": 1707000000000,
@@ -994,18 +850,6 @@
     "source_url": "https://en.wikipedia.org/wiki/List_of_public_corporations_by_market_capitalization",
     "review_status": "secondary_reported_peak",
     "note": "Peak according to cited compilation, not independently recalculated from shares outstanding."
-  },
-  {
-    "id": "vanta",
-    "company_id": "vanta",
-    "value_usd": 4000000000,
-    "as_of": "2026-12-09",
-    "metric": "reported_private_valuation",
-    "peak_confirmed": false,
-    "scope": "reported private valuation, not public market cap",
-    "source_url": "https://news.crunchbase.com/unicorn-company-list/",
-    "review_status": "secondary_snapshot",
-    "note": "Rounded valuation displayed on dated tracker; observation date, not financing date. Not a verified peak."
   },
   {
     "id": "vastdata",

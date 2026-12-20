@@ -168,18 +168,6 @@
     "review_status": "secondary_filing_summary"
   },
   {
-    "id": "celestica_fy2025",
-    "company_id": "celestica",
-    "fiscal_year": 2025,
-    "period_end": null,
-    "revenue": 12400000000,
-    "currency": "USD",
-    "metric": "reported_annual_revenue",
-    "precision": "rounded",
-    "source_url": "https://hollsteen.com/rankings/revenue",
-    "review_status": "secondary_filing_summary"
-  },
-  {
     "id": "ciena_fy2025",
     "company_id": "ciena",
     "fiscal_year": 2025,
