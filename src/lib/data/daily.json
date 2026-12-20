@@ -31,6 +31,16 @@
         "type":"chronological",
         "companies":["airbnb","tesla","netflix","apple"],
         "answer":["apple","netflix","tesla","airbnb"]
+    },
+              {"id":7,
+           "type":"conglomerate",
+           "conglomerates":["google","microsoft"],
+           "companies":["youtube","waze","github","linkedin"]
+    },
+              {"id":8,
+           "type":"ipo_year",
+           "company":"airbnb",
+           "answer":2020
     }
     ]
   }

@@ -1,5 +1,6 @@
 <script lang="ts">
     import { flip } from "svelte/animate";
+    import { tick } from "svelte";
     import DateComponent from "#lib/components/Date.svelte";
     import daily from "../../lib/data/daily.json"
     import valuations from "../../lib/data/valuations.json"
@@ -26,10 +27,18 @@ let revenueAnswerCorrect = $state(false)
 let founderAnswerCorrect = $state(false)
 let vcAnswerCorrect = $state(false)
 let countryAnswerCorrect = $state(false)
+let ipoYearAnswerCorrect = $state(false)
 let chronologicalAnswerCorrect = $state(false)
+let conglomerateAnswerCorrect = $state(false)
 let chronologicalOrder = $state<string[]>([])
+let conglomerateAssignments = $state<Record<string, string>>({})
+let draggedConglomerateCompanyId = $state<string | null>(null)
+let hoveredConglomerateId = $state<string | null>(null)
+let whiteLogoCompanyIds = $state<string[]>([])
 let draggedCompanyId = $state<string | null>(null)
-let dropTargetCompanyId = $state<string | null>(null)
+let isDraggingCompany = $state(false)
+let draggedCompanyHeight = $state(0)
+let dragStartOrder = $state<string[] | null>(null)
 let vcResult = $state<VcCompanyResult | null>(null)
 let vcError = $state('')
 let isCheckingVcAnswer = $state(false)
@@ -37,6 +46,7 @@ let revenueInput: HTMLInputElement | null = $state(null)
 let founderInput: HTMLInputElement | null = $state(null)
 let vcInput: HTMLInputElement | null = $state(null)
 let countryInput: HTMLInputElement | null = $state(null)
+let ipoYearInput: HTMLInputElement | null = $state(null)
 
 type VcCompanyResult = {
     valid: boolean
@@ -124,6 +134,20 @@ let chronologicalCompanies = $derived(
         .map((companyId) => companies.find((company) => company.id === companyId))
         .filter((company) => company !== undefined)
 )
+let conglomerateCompanies = $derived(
+    q?.type === "conglomerate"
+        ? (q.companies ?? [])
+            .map((companyId) => companies.find((company) => company.id === companyId))
+            .filter((company) => company !== undefined)
+        : []
+)
+let conglomerateOrganisations = $derived(
+    q?.type === "conglomerate"
+        ? (q.conglomerates ?? [])
+            .map((organisationId) => companies.find((company) => company.id === organisationId))
+            .filter((organisation) => organisation !== undefined)
+        : []
+)
 let companyRevenue = $derived(
     q?.type === "revenue"
         ? revenues.find((info) => info.company_id === q.company.toLowerCase() && info.fiscal_year === Number(q.year))
@@ -136,6 +160,11 @@ let founderCompany = $derived(
 )
 let countryCompany = $derived(
     q?.type === "country"
+        ? companies.find((company) => company.id === q.company)
+        : undefined
+)
+let ipoYearCompany = $derived(
+    q?.type === "ipo_year"
         ? companies.find((company) => company.id === q.company)
         : undefined
 )
@@ -156,6 +185,18 @@ function checkRevenueAnswer(){
     if (revenueAnswerCorrect){
         score += 1
         console.log(score)
+    }
+}
+function checkIpoYearAnswer(){
+    if (!ipoYearInput || q.type !== "ipo_year" || typeof q.answer !== "number"){
+        return
+    }
+
+    const response = ipoYearInput.valueAsNumber
+    ipoYearAnswerCorrect = Number.isFinite(response) && Math.abs(response - q.answer) <= 5
+    answerState = true
+    if (ipoYearAnswerCorrect){
+        score += 1
     }
 }
 function checkFounderAnswer(){
@@ -215,6 +256,66 @@ function getCompanyImage(companyId: string){
 
     return undefined
 }
+function getModificationLabel(modifications: string){
+    if (/^no (?:modifications|changes) by daily vc\.?$/i.test(modifications.trim())){
+        return "Unmodified"
+    }
+
+    return modifications
+}
+function hasWhiteTransparentArtwork(image: HTMLImageElement){
+    const size = 32
+    const canvas = document.createElement("canvas")
+    canvas.width = size
+    canvas.height = size
+    const context = canvas.getContext("2d", {willReadFrequently: true})
+    if (!context){
+        return false
+    }
+
+    context.drawImage(image, 0, 0, size, size)
+    const {data} = context.getImageData(0, 0, size, size)
+    let visiblePixels = 0
+    let whitePixels = 0
+    let transparentPixels = 0
+    for (let index = 3; index < data.length; index += 4){
+        const alpha = data[index]
+        if (alpha < 24){
+            transparentPixels += 1
+            continue
+        }
+
+        visiblePixels += 1
+        const red = data[index - 3]
+        const green = data[index - 2]
+        const blue = data[index - 1]
+        if (red > 210 && green > 210 && blue > 210
+            && Math.max(red, green, blue) - Math.min(red, green, blue) < 30){
+            whitePixels += 1
+        }
+    }
+
+    return transparentPixels > 0
+        && visiblePixels > 0
+        && whitePixels / visiblePixels > 0.9
+}
+
+function detectWhiteLogo(event: Event, companyId: string){
+    const displayedImage = event.currentTarget
+    if (!(displayedImage instanceof HTMLImageElement)){
+        return
+    }
+
+    const imageProbe = new Image()
+    imageProbe.crossOrigin = "anonymous"
+    imageProbe.onload = () => {
+        if (hasWhiteTransparentArtwork(imageProbe) && !whiteLogoCompanyIds.includes(companyId)){
+            whiteLogoCompanyIds = [...whiteLogoCompanyIds, companyId]
+        }
+    }
+    imageProbe.src = displayedImage.currentSrc || displayedImage.src
+}
+
 function rarityToPoints(rarity:string): 1 | 2 | 3{
     const normalizedRarity = rarity.trim().toLocaleLowerCase()
     if (normalizedRarity === "common"){
@@ -417,9 +518,15 @@ function nextQuestion(){
     founderAnswerCorrect = false
     vcAnswerCorrect = false
     countryAnswerCorrect = false
+    ipoYearAnswerCorrect = false
     chronologicalAnswerCorrect = false
+    conglomerateAnswerCorrect = false
+    conglomerateAssignments = {}
+    draggedConglomerateCompanyId = null
+    hoveredConglomerateId = null
     draggedCompanyId = null
-    dropTargetCompanyId = null
+    isDraggingCompany = false
+    draggedCompanyHeight = 0
     vcResult = null
     vcError = ''
     isCheckingVcAnswer = false
@@ -427,7 +534,27 @@ function nextQuestion(){
     if (next?.type === "chronological"){
         chronologicalOrder = [...(next.companies ?? [])]
     }
+    void focusQuestionInput()
     }
+
+async function focusQuestionInput(){
+    await tick()
+    if (q.type === "revenue"){
+        revenueInput?.focus()
+    }
+    else if (q.type === "founders"){
+        founderInput?.focus()
+    }
+    else if (q.type === "vc_company"){
+        vcInput?.focus()
+    }
+    else if (q.type === "country"){
+        countryInput?.focus()
+    }
+    else if (q.type === "ipo_year"){
+        ipoYearInput?.focus()
+    }
+}
 
 function handleAnswerKeydown(event: KeyboardEvent, submitAnswer: () => void){
     if (event.key !== "Enter"){
@@ -473,30 +600,26 @@ function handleChronologyDragStart(event: DragEvent, companyId: string){
         return
     }
 
+    if (event.currentTarget instanceof HTMLElement){
+        const dragElement = event.currentTarget.querySelector<HTMLElement>(".chronological-item")
+        if (dragElement){
+            const dragRect = dragElement.getBoundingClientRect()
+            draggedCompanyHeight = event.currentTarget.getBoundingClientRect().height
+            event.dataTransfer?.setDragImage(
+                dragElement,
+                event.clientX - dragRect.left,
+                event.clientY - dragRect.top
+            )
+        }
+    }
+
     draggedCompanyId = companyId
-    dropTargetCompanyId = null
+    isDraggingCompany = true
+    dragStartOrder = [...chronologicalOrder]
     if (event.dataTransfer){
         event.dataTransfer.effectAllowed = "move"
         event.dataTransfer.setData("text/plain", companyId)
     }
-}
-
-function moveDraggedCompanyBefore(targetCompanyId: string){
-    if (!draggedCompanyId || draggedCompanyId === targetCompanyId || dropTargetCompanyId === targetCompanyId){
-        return
-    }
-
-    const sourcePosition = chronologicalOrder.indexOf(draggedCompanyId)
-    if (sourcePosition < 0 || !chronologicalOrder.includes(targetCompanyId)){
-        return
-    }
-
-    const reordered = [...chronologicalOrder]
-    reordered.splice(sourcePosition, 1)
-    const targetPosition = reordered.indexOf(targetCompanyId)
-    reordered.splice(targetPosition, 0, draggedCompanyId)
-    chronologicalOrder = reordered
-    dropTargetCompanyId = targetCompanyId
 }
 
 function handleChronologyDragOver(event: DragEvent, targetCompanyId: string){
@@ -504,14 +627,55 @@ function handleChronologyDragOver(event: DragEvent, targetCompanyId: string){
     if (event.dataTransfer){
         event.dataTransfer.dropEffect = "move"
     }
-    moveDraggedCompanyBefore(targetCompanyId)
+    if (!draggedCompanyId || draggedCompanyId === targetCompanyId){
+        return
+    }
+
+    const remainingOrder = chronologicalOrder.filter((companyId) => companyId !== draggedCompanyId)
+    const targetPosition = remainingOrder.indexOf(targetCompanyId)
+    if (targetPosition < 0){
+        return
+    }
+
+    const targetElement = event.currentTarget
+    let isAfterTarget = false
+    if (targetElement instanceof HTMLElement){
+        const targetRect = targetElement.getBoundingClientRect()
+        isAfterTarget = event.clientY >= targetRect.top + targetRect.height / 2
+    }
+    const destination = targetPosition + (isAfterTarget ? 1 : 0)
+    if (chronologicalOrder.indexOf(draggedCompanyId) === destination){
+        return
+    }
+
+    const reordered = [...remainingOrder]
+    reordered.splice(destination, 0, draggedCompanyId)
+    chronologicalOrder = reordered
 }
 
-function handleChronologyDrop(event: DragEvent, targetCompanyId: string){
+function handleChronologyPlaceholderDragOver(event: DragEvent){
     event.preventDefault()
-    moveDraggedCompanyBefore(targetCompanyId)
+    if (event.dataTransfer){
+        event.dataTransfer.dropEffect = "move"
+    }
+}
+
+function handleChronologyDrop(event: DragEvent){
+    event.preventDefault()
+    dragStartOrder = null
     draggedCompanyId = null
-    dropTargetCompanyId = null
+    isDraggingCompany = false
+    draggedCompanyHeight = 0
+}
+
+function handleChronologyDragEnd(){
+    if (dragStartOrder){
+        chronologicalOrder = [...dragStartOrder]
+    }
+    dragStartOrder = null
+    draggedCompanyId = null
+    isDraggingCompany = false
+    draggedCompanyHeight = 0
 }
 
 function checkChronologyAnswer(){
@@ -519,13 +683,127 @@ function checkChronologyAnswer(){
         return
     }
 
-    const correctOrder = q.answer ?? []
+    const correctOrder = getChronologicalAnswer()
     chronologicalAnswerCorrect = chronologicalOrder.length === correctOrder.length
         && chronologicalOrder.every((companyId, index) => companyId === correctOrder[index])
     answerState = true
     if (chronologicalAnswerCorrect){
         score += 1
     }
+}
+
+function getChronologicalAnswer(): string[]{
+    if (q.type !== "chronological" || !Array.isArray(q.answer)){
+        return []
+    }
+
+    return q.answer.filter((companyId): companyId is string => typeof companyId === "string")
+}
+
+function getConglomerateParent(companyId: string, organisationIds: string[]){
+    return relationships.find((relationship) =>
+        relationship.company_id === companyId
+        && organisationIds.includes(relationship.organisation_id)
+        && relationship.relationship === "historical_parent"
+    )?.organisation_id
+}
+
+function handleConglomerateDragStart(event: DragEvent, companyId: string){
+    if (answerState){
+        event.preventDefault()
+        return
+    }
+
+    draggedConglomerateCompanyId = companyId
+    hoveredConglomerateId = null
+    isDraggingCompany = true
+    if (event.dataTransfer){
+        event.dataTransfer.effectAllowed = "move"
+        event.dataTransfer.setData("text/plain", companyId)
+    }
+}
+
+function handleConglomerateDragOver(event: DragEvent, organisationId: string | null = null){
+    event.preventDefault()
+    hoveredConglomerateId = organisationId
+    if (event.dataTransfer){
+        event.dataTransfer.dropEffect = "move"
+    }
+}
+
+function handleConglomerateDrop(event: DragEvent, organisationId: string){
+    event.preventDefault()
+    if (draggedConglomerateCompanyId){
+        conglomerateAssignments = {
+            ...conglomerateAssignments,
+            [draggedConglomerateCompanyId]: organisationId
+        }
+    }
+    draggedConglomerateCompanyId = null
+    hoveredConglomerateId = null
+    isDraggingCompany = false
+}
+
+function handleConglomerateReturn(event: DragEvent){
+    event.preventDefault()
+    if (draggedConglomerateCompanyId){
+        const nextAssignments = { ...conglomerateAssignments }
+        delete nextAssignments[draggedConglomerateCompanyId]
+        conglomerateAssignments = nextAssignments
+    }
+    draggedConglomerateCompanyId = null
+    hoveredConglomerateId = null
+    isDraggingCompany = false
+}
+
+function handleConglomerateDragLeave(event: DragEvent, organisationId: string){
+    if (event.currentTarget instanceof HTMLElement
+        && event.relatedTarget instanceof Node
+        && event.currentTarget.contains(event.relatedTarget)){
+        return
+    }
+    if (hoveredConglomerateId === organisationId){
+        hoveredConglomerateId = null
+    }
+}
+
+function handleConglomerateDragEnd(){
+    draggedConglomerateCompanyId = null
+    hoveredConglomerateId = null
+    isDraggingCompany = false
+}
+
+function checkConglomerateAnswer(){
+    if (q.type !== "conglomerate" || answerState){
+        return
+    }
+
+    const companyIds = q.companies ?? []
+    const organisationIds = q.conglomerates ?? []
+    conglomerateAnswerCorrect = companyIds.length > 0
+        && companyIds.every((companyId) => {
+            const parentId = getConglomerateParent(companyId, organisationIds)
+            return parentId !== undefined && conglomerateAssignments[companyId] === parentId
+        })
+    draggedConglomerateCompanyId = null
+    answerState = true
+    if (conglomerateAnswerCorrect){
+        score += 1
+    }
+}
+
+function getConglomerateAnswerSummary(){
+    if (q.type !== "conglomerate"){
+        return ""
+    }
+
+    const organisationIds = q.conglomerates ?? []
+    return conglomerateOrganisations.map((organisation) => {
+        const memberNames = conglomerateCompanies
+            .filter((company) => getConglomerateParent(company.id, organisationIds) === organisation.id)
+            .map((company) => company.name)
+        return `${organisation.name}: ${memberNames.join(", ")}`
+    }).join(" · ")
 }
 
 function shortNumber(number:number){
@@ -599,11 +877,11 @@ function getOrdinalEnding(day:number): string {
         }
     }
 </script>
-<svelte:window onmousemove={mouseMove} onkeydown={handleQuestionKeydown} />
+<svelte:window onmousemove={mouseMove} ondrag={mouseMove} onkeydown={handleQuestionKeydown} />
 
-<div class="custom-cursor" class:is-hovering={isHovering} class:is-selecting={isSelecting} style="left:{x}px; top:{y}px"></div>
+<div class="custom-cursor" class:is-hovering={isHovering} class:is-selecting={isSelecting} class:is-dragging={isDraggingCompany} style="left:{x}px; top:{y}px"></div>
 
-        <section class="page">
+        <section class="page" class:is-dragging={isDraggingCompany}>
         <div class="question-header">
             <span class="question-count-and-score">
                 <p>Score: {score}</p>
@@ -639,6 +917,34 @@ function getOrdinalEnding(day:number): string {
                                         {:else}
                                                 <p class="info">Revenue data for {q.company} in {q.year} is unavailable.</p>
                                         {/if}
+                                        <button onclick={nextQuestion}>Next Question</button>
+                                {/if}
+                        {/if}
+                        {#if q.type === "ipo_year"}
+                                {#if ipoYearCompany && typeof q.answer === "number"}
+                                        <h1 id="question-title">What year did {ipoYearCompany.name} go public?</h1>
+                                        <input
+                                                type="number"
+                                                min="1800"
+                                                max="2100"
+                                                step="1"
+                                                inputmode="numeric"
+                                                bind:this={ipoYearInput}
+                                                onkeydown={(event) => handleAnswerKeydown(event, checkIpoYearAnswer)}
+                                                class:incorrect={answerState && !ipoYearAnswerCorrect}
+                                        />
+                                        <p>A guess within 5 years of the IPO year is accepted.</p>
+                                        {#if !answerState}
+                                                <button onclick={checkIpoYearAnswer}>Enter</button>
+                                        {:else}
+                                                <p class="info">
+                                                        {ipoYearAnswerCorrect ? "Correct!" : "Not quite."}
+                                                        {ipoYearCompany.name} went public in {q.answer}.
+                                                </p>
+                                                <button onclick={nextQuestion}>Next Question</button>
+                                        {/if}
+                                {:else}
+                                        <p class="info">IPO-year information for this company is unavailable.</p>
                                         <button onclick={nextQuestion}>Next Question</button>
                                 {/if}
                         {/if}
@@ -706,9 +1012,76 @@ function getOrdinalEnding(day:number): string {
                                         <button onclick={nextQuestion}>Next Question</button>
                                 {/if}
                         {/if}
+                        {#if q.type === "conglomerate"}
+                                <h1 id="question-title">Match each company to its parent conglomerate</h1>
+                                <p class="conglomerate-instruction">Drag each company into the group that owns it.</p>
+                                <div class="conglomerate-board">
+                                        <div
+                                                class="conglomerate-pool"
+                                                role="list"
+                                                aria-label="Unassigned companies. Drop a company here to return it."
+                                                ondragover={(event) => handleConglomerateDragOver(event)}
+                                                ondrop={handleConglomerateReturn}
+                                        >
+                                                <h2>Companies to place</h2>
+                                                <div class="conglomerate-pool-companies">
+                                                        {#each conglomerateCompanies.filter((company) => !conglomerateAssignments[company.id]) as company (company.id)}
+                                                                <div
+                                                                        class="conglomerate-chip"
+                                                                        role="listitem"
+                                                                        draggable={!answerState}
+                                                                        ondragstart={(event) => handleConglomerateDragStart(event, company.id)}
+                                                                        ondragend={handleConglomerateDragEnd}
+                                                                >{company.name}</div>
+                                                        {/each}
+                                                </div>
+                                        </div>
+                                        <div class="conglomerate-targets">
+                                                {#each conglomerateOrganisations as organisation (organisation.id)}
+                                                        <section
+                                                                class="conglomerate-bin"
+                                                                role="group"
+                                                                class:is-drag-over={hoveredConglomerateId === organisation.id}
+                                                                aria-label={`${organisation.name} drop zone`}
+                                                                ondragover={(event) => handleConglomerateDragOver(event, organisation.id)}
+                                                                ondragleave={(event) => handleConglomerateDragLeave(event, organisation.id)}
+                                                                ondrop={(event) => handleConglomerateDrop(event, organisation.id)}
+                                                        >
+                                                                <h2>{organisation.name}</h2>
+                                                                <div class="conglomerate-bin-companies" role="list">
+                                                                        {#each conglomerateCompanies.filter((company) => conglomerateAssignments[company.id] === organisation.id) as company (company.id)}
+                                                                                {@const parentId = q.type === "conglomerate"
+                                                                                    ? getConglomerateParent(company.id, q.conglomerates ?? [])
+                                                                                    : undefined}
+                                                                                <div
+                                                                                        class="conglomerate-chip"
+                                                                                        role="listitem"
+                                                                                        class:correct-placement={answerState && parentId === organisation.id}
+                                                                                        class:incorrect-placement={answerState && parentId !== organisation.id}
+                                                                                        draggable={!answerState}
+                                                                                        ondragstart={(event) => handleConglomerateDragStart(event, company.id)}
+                                                                                        ondragend={handleConglomerateDragEnd}
+                                                                                >{company.name}</div>
+                                                                        {:else}
+                                                                                <span class="conglomerate-drop-hint">Drop companies here</span>
+                                                                        {/each}
+                                                                </div>
+                                                        </section>
+                                                {/each}
+                                        </div>
+                                </div>
+                                {#if !answerState}
+                                        <button onclick={checkConglomerateAnswer}>Check Matches</button>
+                                {:else}
+                                        <p class="info">
+                                                {conglomerateAnswerCorrect ? "Correct!" : "Not quite. Correct matches:"}
+                                                {getConglomerateAnswerSummary()}
+                                        </p>
+                                        <button onclick={nextQuestion}>Next Question</button>
+                                {/if}
+                        {/if}
                         {#if q.type === "chronological"}
                                 <h1 id="question-title">Put these companies in founding-date order</h1>
-                                <p>Drag the cards into order, from earliest founded to most recently founded.</p>
                                 <div class="chronology-direction" aria-hidden="true">
                                         <span>Earliest founded</span>
                                         <span class="chronology-direction-arrow">↓</span>
@@ -718,40 +1091,62 @@ function getOrdinalEnding(day:number): string {
                                         {#each chronologicalCompanies as company, index (company.id)}
                                                 {@const companyImage = getCompanyImage(company.id)}
                                                 <li
-                                                        class="chronological-item"
-                                                        class:drop-target={dropTargetCompanyId === company.id && draggedCompanyId !== null}
+                                                        class="chronological-entry"
                                                         animate:flip={{ duration: 220 }}
                                                         draggable={!answerState}
                                                         aria-label={`${company.name}, position ${index + 1}`}
                                                         ondragstart={(event) => handleChronologyDragStart(event, company.id)}
                                                         ondragover={(event) => handleChronologyDragOver(event, company.id)}
-                                                        ondrop={(event) => handleChronologyDrop(event, company.id)}
-                                                        ondragend={() => {
-                                                                draggedCompanyId = null
-                                                                dropTargetCompanyId = null
-                                                        }}
+                                                        ondrop={handleChronologyDrop}
+                                                        ondragend={handleChronologyDragEnd}
                                                 >
-                                                        <figure class="chronological-card" class:has-image={companyImage !== undefined}>
-                                                                {#if companyImage}
-                                                                        <div class="chronological-image" class:is-logo={companyImage.kind === "logo"}>
-                                                                                <img src={companyImage.url} alt={companyImage.subject} />
-                                                                        </div>
-                                                                {/if}
-                                                                <figcaption>
-                                                                        <h2>{company.name}</h2>
-                                                                        {#if answerState}
-                                                                                <p>Founded {company.founding_year}</p>
-                                                                        {/if}
-                                                                        {#if companyImage}
-                                                                                <p class="chronological-attribution">
-                                                                                        <a href={companyImage.source_url} target="_blank" rel="noopener noreferrer">{companyImage.subject}</a>
-                                                                                        — {companyImage.author} /
-                                                                                        <a href={companyImage.license_url} target="_blank" rel="noopener noreferrer">{companyImage.license}</a>.
-                                                                                        {companyImage.modifications}
-                                                                                </p>
-                                                                        {/if}
-                                                                </figcaption>
-                                                        </figure>
+                                                        {#if draggedCompanyId === company.id}
+                                                                <div
+                                                                        class="chronological-drop-placeholder"
+                                                                        style={`height:${draggedCompanyHeight}px`}
+                                                                        aria-hidden="true"
+                                                                        ondragover={handleChronologyPlaceholderDragOver}
+                                                                ></div>
+                                                        {:else}
+                                                                <div class="chronological-item">
+                                                                        <figure class="chronological-card">
+                                                                                <figcaption class="chronological-card-main" class:has-image={companyImage !== undefined}>
+                                                                                        <span class="chronological-position">{String(index + 1).padStart(2, "0")}</span>
+                                                                                        {#if companyImage}
+                                                                                                <div
+                                                                                                        class="chronological-image"
+                                                                                                        class:is-logo={companyImage.kind === "logo"}
+                                                                                                        class:is-apple-logo={company.id === "apple"}
+                                                                                                >
+                                                                                                        <img
+                                                                                                                src={companyImage.url}
+                                                                                                                alt={companyImage.subject}
+                                                                                                                onload={(event) => detectWhiteLogo(event, company.id)}
+                                                                                                                class:is-white-logo={whiteLogoCompanyIds.includes(company.id)}
+                                                                                                        />
+                                                                                                </div>
+                                                                                        {/if}
+                                                                                        <div class="chronological-copy">
+                                                                                                <h2>{company.name}</h2>
+                                                                                                {#if answerState}
+                                                                                                        <span class="chronology-year">
+                                                                                                                <span>Founded</span>
+                                                                                                                <strong>{company.founding_year}</strong>
+                                                                                                        </span>
+                                                                                                {/if}
+                                                                                        </div>
+                                                                                </figcaption>
+                                                                                {#if companyImage}
+                                                                                        <p class="chronological-attribution">
+                                                                                                <a href={companyImage.source_url} target="_blank" rel="noopener noreferrer">{companyImage.subject}</a>
+                                                                                                · {companyImage.author} ·
+                                                                                                <a href={companyImage.license_url} target="_blank" rel="noopener noreferrer">{companyImage.license}</a>
+                                                                                                · {getModificationLabel(companyImage.modifications)}
+                                                                                        </p>
+                                                                                {/if}
+                                                                        </figure>
+                                                                </div>
+                                                        {/if}
                                                 </li>
                                         {/each}
                                 </ol>
@@ -760,7 +1155,7 @@ function getOrdinalEnding(day:number): string {
                                 {:else}
                                         <p class="info">
                                                 {chronologicalAnswerCorrect ? "Correct! Founding order:" : "Not quite. Correct founding order:"}
-                                                {#each q.answer ?? [] as companyId, index}
+                                                {#each getChronologicalAnswer() as companyId, index}
                                                         {@const company = companies.find((candidate) => candidate.id === companyId)}
                                                         {#if company}
                                                                 {index > 0 ? " → " : " "}{company.name} ({company.founding_year})
@@ -782,12 +1177,21 @@ function getOrdinalEnding(day:number): string {
 .founders,
 .vc_company,
 .country,
+.conglomerate,
+.ipo_year,
 .chronological{
     display: flex;
     flex-direction: column;
-    width: 75%;
+    flex: 1;
+    min-height: 0;
+    width: 90%;
+    box-sizing: border-box;
 
     
+}
+:global(body:has(.page.is-dragging)),
+:global(body:has(.page.is-dragging) *){
+    cursor: none !important;
 }
 .info::selection {
     background-color: rgb(255, 255, 255);
@@ -852,90 +1256,276 @@ function getOrdinalEnding(day:number): string {
 #question-title{
     margin-top: 10px !important;
 }
+.conglomerate-instruction{
+    font-size: 0.9rem;
+    margin: 0 0 4px;
+}
+.conglomerate-board{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    width: 100%;
+}
+.conglomerate-pool{
+    background: #f5f3ee;
+    border: 1px dashed #d4d0c8;
+    border-radius: 14px;
+    padding: 12px 14px;
+    text-align: left;
+}
+.conglomerate-pool h2,
+.conglomerate-bin h2{
+    color: #33343a;
+    font-size: 1rem;
+    margin: 0 0 10px;
+}
+.conglomerate-pool-companies,
+.conglomerate-bin-companies{
+    align-content: flex-start;
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 34px;
+}
+.conglomerate-drop-hint{
+    align-items: center;
+    color: #8a877f;
+    display: flex;
+    font-size: 0.82rem;
+    min-height: 34px;
+}
+.conglomerate-targets{
+    display: grid;
+    flex: 1;
+    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 0;
+}
+.conglomerate-bin{
+    background: linear-gradient(145deg, #fff 0%, #fbfaf7 100%);
+    border: 1px solid #e6e5e1;
+    border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(37, 39, 47, 0.07), 0 1px 2px rgba(37, 39, 47, 0.04);
+    display: flex;
+    flex-direction: column;
+    min-height: 120px;
+    padding: 14px;
+    text-align: left;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+.conglomerate-bin.is-drag-over{
+    background: #e8e8e8;
+    border-color: #aaa;
+    box-shadow: inset 0 0 0 1px rgba(90, 90, 90, 0.08), 0 5px 16px rgba(37, 39, 47, 0.08);
+}
+.conglomerate-bin h2{
+    border-bottom: 1px solid #ece9e3;
+    padding-bottom: 8px;
+}
+.conglomerate-bin-companies{
+    flex: 1;
+}
+.conglomerate-chip{
+    background: #fff;
+    border: 1px solid #e3e1dc;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(37, 39, 47, 0.06);
+    color: #33343a;
+    cursor: grab;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    text-align: left;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    user-select: none;
+}
+.conglomerate-chip:hover{
+    border-color: #cbc5ba;
+    box-shadow: 0 4px 10px rgba(37, 39, 47, 0.1);
+    transform: translateY(-1px);
+}
+.conglomerate-chip:active{
+    cursor: grabbing;
+}
+.conglomerate-chip.correct-placement{
+    background: #edf7f0;
+    border-color: #a9d2b4;
+    color: #245c34;
+}
+.conglomerate-chip.incorrect-placement{
+    background: #fff1ef;
+    border-color: #e8b6ae;
+    color: #8d3529;
+}
 .chronological-list{
     display: grid;
+    flex: 1;
+    grid-template-rows: repeat(4, minmax(140px, 1fr));
     gap: 12px;
     list-style: none;
     margin: 0;
+    max-height: 600px;
+    min-height: 0;
     padding: 0;
     width: 100%;
 }
-.chronological-item{
-    background: #fff;
-    border: 1px solid #e7eaf0;
-    border-radius: 10px;
+.chronological-entry{
+    list-style: none;
+    min-width: 0;
+    min-height: 0;
+}
+.chronological-entry[draggable="true"]{
     cursor: grab;
+}
+.chronological-entry[draggable="true"]:active{
+    cursor: grabbing;
+}
+.chronological-item{
+    background: linear-gradient(135deg, #fff 0%, #fcfbf8 100%);
+    border: 1px solid #e6e5e1;
+    border-radius: 14px;
+    box-sizing: border-box;
     color: #20242c;
-    padding: 14px;
-    box-shadow: 0 2px 8px rgba(24, 39, 75, 0.07);
-    transition: box-shadow 180ms ease, transform 180ms ease;
+    height: 100%;
+    padding: clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px) 0;
+    box-shadow: 0 5px 16px rgba(37, 39, 47, 0.07), 0 1px 2px rgba(37, 39, 47, 0.04);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 .chronological-item:hover{
-    box-shadow: 0 6px 16px rgba(24, 39, 75, 0.12);
+    border-color: #d7d2ca;
+    box-shadow: 0 9px 24px rgba(37, 39, 47, 0.11), 0 2px 5px rgba(37, 39, 47, 0.05);
     transform: translateY(-1px);
 }
 .chronological-item:active{
-    cursor: grabbing;
-    box-shadow: 0 8px 20px rgba(24, 39, 75, 0.16);
+    box-shadow: 0 4px 12px rgba(37, 39, 47, 0.09);
+    transform: translateY(0);
 }
-.chronological-item.drop-target{
-    background: #f1f3f6;
-    border: 2px dashed #aeb7c5;
+.chronological-drop-placeholder{
+    background: rgba(235, 232, 225, 0.55);
+    border: 2px dotted #aaa398;
+    border-radius: 14px;
+    box-sizing: border-box;
+    list-style: none;
 }
 .chronological-card{
-    align-items: center;
-    display: grid;
-    gap: 16px;
-    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: space-between;
     margin: 0;
     min-width: 0;
 }
-.chronological-card.has-image{
-    grid-template-columns: 76px minmax(0, 1fr);
+.chronological-card-main{
+    align-items: center;
+    display: grid;
+    flex: 1;
+    gap: 16px;
+    grid-template-columns: 30px minmax(0, 1fr);
+    min-width: 0;
+}
+.chronological-card-main.has-image{
+    grid-template-columns: 32px 80px minmax(0, 1fr);
+}
+.chronological-position{
+    align-items: center;
+    background: #f2f0eb;
+    border: 1px solid #e8e4dc;
+    border-radius: 50%;
+    color: #726d62;
+    display: flex;
+    font-size: 0.75rem;
+    font-family: 'Lekton', monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    height: 32px;
+    justify-content: center;
+    width: 32px;
 }
 .chronological-image{
-    background: #f3f4f6;
-    border: 1px solid #e6e8ed;
-    box-sizing: border-box;
-    border-radius: 50%;
-    height: 76px;
-    overflow: hidden;
-    width: 76px;
-}
-.chronological-image.is-logo{
-    background: #f3f4f6;
+    align-items: center;
+    align-self: center;
+    display: flex;
+    height: 80px;
+    justify-content: center;
+    justify-self: center;
+    width: 80px;
 }
 .chronological-image img{
-    border-radius: 50%;
     display: block;
-    height: 100%;
+    height: 80px;
     object-fit: cover;
     object-position: center;
-    width: 100%;
+    width: 80px;
+}
+.chronological-image:not(.is-logo) img{
+    border-radius: 50%;
 }
 .chronological-image.is-logo img{
-    filter: brightness(0) saturate(100%);
+    border-radius: 0;
     object-fit: contain;
-    padding: 14px;
+    height: auto;
+    max-height: 64px;
+    max-width: 72px;
+    width: auto;
+}
+.chronological-image.is-apple-logo img{
+    max-height: 44px;
+    max-width: 56px;
+}
+.chronological-image.is-logo img.is-white-logo{
+    filter: brightness(0);
 }
 .chronological-card h2,
 .chronological-card p{
-    margin: 4px 0;
+    margin: 0;
 }
 .chronological-card h2{
     color: #151922;
-    font-size: 1.5rem;
-    line-height: 1.2;
+    font-size: 2rem;
+    line-height: 1.1;
 }
 .chronological-card figcaption{
     min-width: 0;
 }
+.chronological-copy{
+    min-width: 0;
+    text-align: left;
+}
+.chronological-card .chronology-year{
+    align-items: center;
+    background: #fff1e8;
+    border: 1px solid #f8d7c5;
+    border-radius: 999px;
+    color: #9c4a20;
+    display: inline-flex;
+    gap: 7px;
+    margin-top: 6px;
+    padding: 3px 9px;
+}
+.chronology-year span{
+    font-size: 0.8rem;
+}
+.chronology-year strong{
+    font-family: 'Lekton', monospace;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
 .chronological-card .chronological-attribution{
+    border-top: 1px solid #ece9e3;
+    box-sizing: border-box;
     color: #6d7480;
-    font-size: 0.7rem;
-    line-height: 1.35;
+    font-size: 0.56rem;
+    line-height: 1.15;
+    margin: 0;
+    max-width: 100%;
+    min-width: 0;
     overflow-wrap: anywhere;
-    margin-top: 8px;
+    padding: 8px 0;
+    text-align: left;
+    width: 100%;
 }
 .chronological-attribution a{
     color: #59667b;
@@ -944,21 +1534,36 @@ function getOrdinalEnding(day:number): string {
     align-items: center;
     color: #687386;
     display: flex;
-    flex-direction: column;
-    font-size: 0.75rem;
+    flex-direction: row;
+    font-size: 0.72rem;
     font-weight: 600;
-    gap: 3px;
-    margin: 0 0 8px;
+    gap: 8px;
+    justify-content: center;
+    margin: 0 0 6px;
     text-transform: uppercase;
 }
 .chronology-direction-arrow{
     color: #a0a9b8;
-    font-size: 1rem;
+    font-size: 0.8rem;
     line-height: 1;
 }
+.chronological > #question-title,
+.chronological > .chronology-direction{
+    align-self: stretch;
+    text-align: center;
+}
+.ipo_year input,
+.ipo_year button{
+    box-sizing: border-box;
+    width: 100%;
+}
 @media (max-width: 520px){
+    .chronological-list{
+        grid-template-rows: repeat(4, minmax(160px, 1fr));
+        max-height: none;
+    }
     .chronological-card h2{
-        font-size: 1.25rem;
+        font-size: 1.6rem;
     }
 }
 

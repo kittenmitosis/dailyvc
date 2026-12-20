@@ -87,6 +87,15 @@ button{
               backdrop-filter: none;
               -webkit-backdrop-filter: none;
         }
+        .custom-cursor.is-dragging {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #fff;
+            background-color: #fff;
+            mix-blend-mode: difference;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
         .custom-cursor.is-selecting{
             width: 2px;
             height: 15px;
