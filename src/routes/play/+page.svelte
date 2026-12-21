@@ -16,6 +16,7 @@ let isSelecting = $state(false)
 
 let currentIndex = $state(0)
 let score = $state(0)
+let questionResults = $state<Record<number, boolean>>({})
 let selected = $state('');
 let alreadySelected = $state(false)
 
@@ -51,6 +52,10 @@ let countryInput: HTMLInputElement | null = $state(null)
 let ipoYearInput: HTMLInputElement | null = $state(null)
 let employeeCountInput: HTMLInputElement | null = $state(null)
 let dataGuessInput: HTMLInputElement | null = $state(null)
+
+function recordQuestionResult(correct: boolean){
+    questionResults[currentIndex] = correct
+}
 
 type VcCompanyResult = {
     valid: boolean
@@ -215,10 +220,10 @@ function checkRevenueAnswer(){
     revenueAnswerCorrect = Number.isFinite(response)
         && companyRevenue !== undefined
         && Math.abs(response - companyRevenue.revenue) <= 10_000_000
+    recordQuestionResult(revenueAnswerCorrect)
     answerState = true
     if (revenueAnswerCorrect){
         score += 1
-        console.log(score)
     }
 }
 function checkIpoYearAnswer(){
@@ -228,6 +233,7 @@ function checkIpoYearAnswer(){
 
     const response = ipoYearInput.valueAsNumber
     ipoYearAnswerCorrect = Number.isFinite(response) && Math.abs(response - q.answer) <= 5
+    recordQuestionResult(ipoYearAnswerCorrect)
     answerState = true
     if (ipoYearAnswerCorrect){
         score += 1
@@ -242,6 +248,7 @@ function checkEmployeeCountAnswer(){
     const tolerancePercent = q.tolerance_percent ?? 10
     employeeCountAnswerCorrect = Number.isFinite(response)
         && Math.abs(response - employeeCountInfo.value) <= employeeCountInfo.value * tolerancePercent / 100
+    recordQuestionResult(employeeCountAnswerCorrect)
     answerState = true
     if (employeeCountAnswerCorrect){
         score += 1
@@ -256,6 +263,7 @@ function checkDataGuessAnswer(){
     dataGuessAnswerCorrect = dataGuessQuestion.accepted_answers.some((answer) =>
         normalizeDataGuessAnswer(answer) === response
     )
+    recordQuestionResult(dataGuessAnswerCorrect)
     answerState = true
     if (dataGuessAnswerCorrect){
         score += 1
@@ -273,10 +281,10 @@ function checkFounderAnswer(){
             return normalizedFounder === response || nameParts[0] === response || nameParts.at(-1) === response
         }
     ) ?? false
+    recordQuestionResult(founderAnswerCorrect)
     answerState = true
     if (founderAnswerCorrect){
         score += 1
-        console.log(score)
     }
 }
 function isRecord(value: unknown): value is Record<string, unknown>{
@@ -900,6 +908,7 @@ async function checkVcCompanyAnswer(){
             }
         }
         vcAnswerCorrect = vcResult.valid
+        recordQuestionResult(vcAnswerCorrect)
         answerState = true
         if (vcAnswerCorrect){
             score += vcResult.points
@@ -927,6 +936,7 @@ function checkCountryAnswer(){
     countryAnswerCorrect = aliases.some((alias) =>
         alias.trim().toLocaleLowerCase() === response
     )
+    recordQuestionResult(countryAnswerCorrect)
     answerState = true
     if (countryAnswerCorrect){
         score += 1
@@ -936,10 +946,10 @@ function checkAnswer(response:string){
     if (!alreadySelected){
         alreadySelected = true
     selected = response
+        recordQuestionResult(response === a)
         if (response === a){
             answerState = true
             score += 1
-            console.log(score)
         }
         else{
             answerState = false
@@ -1144,6 +1154,7 @@ function checkChronologyAnswer(){
     const correctOrder = getChronologicalAnswer()
     chronologicalAnswerCorrect = chronologicalOrder.length === correctOrder.length
         && chronologicalOrder.every((companyId, index) => companyId === correctOrder[index])
+    recordQuestionResult(chronologicalAnswerCorrect)
     answerState = true
     if (chronologicalAnswerCorrect){
         score += 1
@@ -1244,6 +1255,7 @@ function checkConglomerateAnswer(){
             return parentId !== undefined && conglomerateAssignments[companyId] === parentId
         })
     draggedConglomerateCompanyId = null
+    recordQuestionResult(conglomerateAnswerCorrect)
     answerState = true
     if (conglomerateAnswerCorrect){
         score += 1
@@ -1353,12 +1365,24 @@ function getOrdinalEnding(day:number): string {
 <div class="custom-cursor" class:is-hovering={isHovering} class:is-selecting={isSelecting} class:is-dragging={isDraggingCompany} style="left:{x}px; top:{y}px"></div>
 
         <section class="page" class:is-dragging={isDraggingCompany}>
+        <DateComponent />
         <div class="question-header">
-            <span class="question-count-and-score">
-                <p>Score: {score}</p>
-                <p>Question {currentIndex + 1} of {questions.length}</p>
-            </span>
-            <DateComponent />
+            <div class="quiz-progress" role="group" aria-label="Quiz progress">
+                <div class="quiz-progress-heading">
+                    <span>Progress</span>
+                    <span>Question {currentIndex + 1} of {questions.length}</span>
+                </div>
+                <ol class="quiz-progress-segments" aria-label="Question results">
+                    {#each questions as _, index}
+                        {@const result = questionResults[index]}
+                        <li
+                            class:is-correct={result === true}
+                            class:is-incorrect={result === false}
+                            aria-label={`Question ${index + 1}: ${result === true ? "correct" : result === false ? "incorrect" : index === currentIndex ? "current" : "not answered"}`}
+                        ></li>
+                    {/each}
+                </ol>
+            </div>
         </div>
             <section class={q.type}>
 
@@ -1910,18 +1934,40 @@ function getOrdinalEnding(day:number): string {
     width: 100%;
 
 }
-.question-count-and-score{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    gap:10px;
-    margin: 0;
+.quiz-progress{
+    align-self: center;
+    margin: 0 auto 4px;
+    max-width: 100%;
+    width: 18rem;
+    box-sizing: border-box;
 }
-
-.question-count-and-score > p{
-    margin: 5px;
+.quiz-progress-heading{
+    color: #5d6470;
+    display: flex;
+    font-size: 0.75rem;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+.quiz-progress-segments{
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.quiz-progress-segments li{
+    background: #d3d0c9;
+    border-radius: 999px;
+    flex: 1;
+    height: 8px;
+    min-width: 0;
+    transition: background-color 180ms ease;
+}
+.quiz-progress-segments li.is-correct{
+    background: #2f8f4e;
+}
+.quiz-progress-segments li.is-incorrect{
+    background: #c83d3d;
 }
 .question-header{
     display:flex;
