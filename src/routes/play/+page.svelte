@@ -1,6 +1,6 @@
 <script lang="ts">
     import { flip } from "svelte/animate";
-    import { tick } from "svelte";
+    import { onMount, tick } from "svelte";
     import DateComponent from "#lib/components/Date.svelte";
     import daily from "../../lib/data/daily.json"
     import valuations from "../../lib/data/valuations.json"
@@ -17,10 +17,15 @@ let isSelecting = $state(false)
 let currentIndex = $state(0)
 let score = $state(0)
 let questionResults = $state<Record<number, boolean>>({})
+let isQuizComplete = $state(false)
 let selected = $state('');
 let alreadySelected = $state(false)
 
 const questions = daily[0].questions
+const maxPossibleScore = questions.reduce(
+    (total, question) => total + (question.type === "vc_company" ? 3 : 1),
+    0
+)
 let q = $derived(questions[currentIndex])
 let a = $derived(questions[currentIndex].answer)
 let answerState = $state(false)
@@ -160,6 +165,13 @@ let companyValuations = $derived(
 )
 const companyImages = new Map(Object.entries(images))
 let dataGuessQuestion = $derived(getDataGuessQuestion())
+const confettiPieces = Array.from({ length: 48 }, (_, index) => ({
+    left: `${(index * 37) % 100}%`,
+    delay: `${(index % 10) * 0.08}s`,
+    duration: `${2.8 + (index % 5) * 0.2}s`,
+    color: `hsl(${(index * 47) % 360} 82% 55%)`,
+    drift: `${(index % 2 === 0 ? 1 : -1) * (12 + (index % 4) * 6)}vw`
+}))
 let chronologicalCompanies = $derived(
     chronologicalOrder
         .map((companyId) => companies.find((company) => company.id === companyId))
@@ -212,8 +224,21 @@ let countryRegion = $derived(
         ? countryRegions.regions.find((region) => region.code === countryCompany.country_of_origin)
         : undefined
 )
+function hasInputAnswer(input: HTMLInputElement | null): input is HTMLInputElement{
+    if (!input){
+        return false
+    }
+
+    const empty = input.value.trim().length === 0
+    input.setCustomValidity(empty ? "Please enter an answer." : "")
+    if (empty){
+        input.reportValidity()
+        return false
+    }
+    return true
+}
 function checkRevenueAnswer(){
-    if (!revenueInput){
+    if (!hasInputAnswer(revenueInput)){
         return
     }
     const response = revenueInput.valueAsNumber
@@ -230,6 +255,9 @@ function checkIpoYearAnswer(){
     if (!ipoYearInput || q.type !== "ipo_year" || typeof q.answer !== "number"){
         return
     }
+    if (!hasInputAnswer(ipoYearInput)){
+        return
+    }
 
     const response = ipoYearInput.valueAsNumber
     ipoYearAnswerCorrect = Number.isFinite(response) && Math.abs(response - q.answer) <= 5
@@ -241,6 +269,9 @@ function checkIpoYearAnswer(){
 }
 function checkEmployeeCountAnswer(){
     if (!employeeCountInput || q.type !== "employee_count" || !employeeCountInfo){
+        return
+    }
+    if (!hasInputAnswer(employeeCountInput)){
         return
     }
 
@@ -255,7 +286,7 @@ function checkEmployeeCountAnswer(){
     }
 }
 function checkDataGuessAnswer(){
-    if (!dataGuessInput || !dataGuessQuestion){
+    if (!dataGuessQuestion || !hasInputAnswer(dataGuessInput)){
         return
     }
 
@@ -270,7 +301,7 @@ function checkDataGuessAnswer(){
     }
 }
 function checkFounderAnswer(){
-    if (!founderInput){
+    if (!hasInputAnswer(founderInput)){
         return
     }
     const response = founderInput.value.trim().toLocaleLowerCase()
@@ -349,6 +380,15 @@ function getCompanyImage(companyId: string, preferredKind?: DataGuessImage["kind
 
     return undefined
 }
+function getNonLogoCompanyImage(companyId: string, preferredKind?: DataGuessImage["kind"]): DataGuessImage | undefined{
+    if (preferredKind && preferredKind !== "logo"){
+        return getCompanyImage(companyId, preferredKind)
+    }
+
+    return getCompanyImage(companyId, "founders")
+        ?? getCompanyImage(companyId, "products")
+        ?? getCompanyImage(companyId, "headquarters")
+}
 function normalizeDataGuessAnswer(value: string){
     return value
         .normalize("NFKD")
@@ -367,12 +407,12 @@ function isDataGuessType(type: string){
         "brand_phrase"
     ].includes(type)
 }
-function getDataGuessQuestion(): DataGuessQuestion | undefined{
+function getDataGuessQuestion(question: (typeof questions)[number] = q): DataGuessQuestion | undefined{
     const addSource = (url: unknown, label: string): DataGuessSource[] =>
         typeof url === "string" && url.length > 0 ? [{ url, label }] : []
 
-    if (q.type === "stock_ticker" && typeof q.company === "string"){
-        const company = companies.find((candidate) => candidate.id === q.company)
+    if (question.type === "stock_ticker" && typeof question.company === "string"){
+        const company = companies.find((candidate) => candidate.id === question.company)
         const listings = company?.stock?.listings ?? []
         if (!company || listings.length === 0){
             return undefined
@@ -394,13 +434,13 @@ function getDataGuessQuestion(): DataGuessQuestion | undefined{
             sources: listings.flatMap((listing) =>
                 addSource(listing.source_url, `${company.name} listing`)
             ),
-            context_image: getCompanyImage(company.id),
+            context_image: getNonLogoCompanyImage(company.id),
             compact_image: true
         }
     }
 
-    if (q.type === "founder_company" && typeof q.founder === "string"){
-        const founder = q.founder
+    if (question.type === "founder_company" && typeof question.founder === "string"){
+        const founder = question.founder
         const matchingCompanies = companies.filter((company) =>
             company.founders.some((name) =>
                 normalizeDataGuessAnswer(name) === normalizeDataGuessAnswer(founder)
@@ -418,13 +458,12 @@ function getDataGuessQuestion(): DataGuessQuestion | undefined{
             sources: matchingCompanies.flatMap((company) =>
                 addSource(company.sources?.founders, `${company.name} founders`)
             ),
-            context_image: getCompanyImage(matchingCompanies[0].id, "founders")
-                ?? getCompanyImage(matchingCompanies[0].id)
+            context_image: getNonLogoCompanyImage(matchingCompanies[0].id, "founders")
         }
     }
 
-    if (q.type === "failure_year" && typeof q.company === "string"){
-        const company = companies.find((candidate) => candidate.id === q.company)
+    if (question.type === "failure_year" && typeof question.company === "string"){
+        const company = companies.find((candidate) => candidate.id === question.company)
         const failure = company?.failure_event
         if (!company || !failure){
             return undefined
@@ -436,15 +475,15 @@ function getDataGuessQuestion(): DataGuessQuestion | undefined{
             accepted_answers: [String(failure.year)],
             answer_text: `${company.name} ceased operations in ${failure.year}; ${failure.event.toLocaleLowerCase()}.`,
             sources: addSource(failure.source_url, `${company.name} shutdown history`),
-            context_image: getCompanyImage(company.id)
+            context_image: getNonLogoCompanyImage(company.id)
         }
     }
 
-    if (q.type === "image_identification"
-        && typeof q.company === "string"
-        && (q.image_kind === "logo" || q.image_kind === "products" || q.image_kind === "headquarters" || q.image_kind === "founders")){
-        const company = companies.find((candidate) => candidate.id === q.company)
-        const image = getCompanyImage(q.company, q.image_kind)
+    if (question.type === "image_identification"
+        && typeof question.company === "string"
+        && (question.image_kind === "logo" || question.image_kind === "products" || question.image_kind === "headquarters" || question.image_kind === "founders")){
+        const company = companies.find((candidate) => candidate.id === question.company)
+        const image = getNonLogoCompanyImage(question.company, question.image_kind)
         if (!company || !image){
             return undefined
         }
@@ -462,16 +501,16 @@ function getDataGuessQuestion(): DataGuessQuestion | undefined{
         }
     }
 
-    if (q.type === "relationship_match"
-        && typeof q.company === "string"
-        && typeof q.relationship_type === "string"){
-        const company = companies.find((candidate) => candidate.id === q.company)
+    if (question.type === "relationship_match"
+        && typeof question.company === "string"
+        && typeof question.relationship_type === "string"){
+        const company = companies.find((candidate) => candidate.id === question.company)
         if (!company){
             return undefined
         }
         const matches = relationships.filter((relationship) =>
             relationship.company_id === company.id
-            && relationship.relationship === q.relationship_type
+            && relationship.relationship === question.relationship_type
         )
         const organisations = matches
             .map((match) => companies.find((candidate) => candidate.id === match.organisation_id))
@@ -480,21 +519,21 @@ function getDataGuessQuestion(): DataGuessQuestion | undefined{
             return undefined
         }
 
-        const prompt = q.relationship_type === "investor"
+        const prompt = question.relationship_type === "investor"
             ? `Name one investor in ${company.name}.`
-            : q.relationship_type === "historical_acquisition"
+            : question.relationship_type === "historical_acquisition"
                 ? `Which company acquired ${company.name}?`
-                : q.relationship_type === "historical_parent"
+                : question.relationship_type === "historical_parent"
                     ? `Which parent company is linked to ${company.name}?`
                     : `Which accelerator backed ${company.name}?`
         const acquisitionYear = matches.find((match) => typeof match.year === "number")?.year
         const organisationNames = organisations.map((organisation) => organisation.name).join(", ")
         const pluralOrganisations = organisations.length > 1
-        const answerText = q.relationship_type === "historical_acquisition"
+        const answerText = question.relationship_type === "historical_acquisition"
             ? `${organisationNames} acquired ${company.name}${acquisitionYear ? ` in ${acquisitionYear}` : ""}.`
-            : q.relationship_type === "historical_parent"
+            : question.relationship_type === "historical_parent"
                 ? `${organisationNames} ${pluralOrganisations ? "are parent companies" : "is the parent company"} linked to ${company.name}.`
-                : q.relationship_type === "investor"
+                : question.relationship_type === "investor"
                     ? `${organisationNames} ${pluralOrganisations ? "are listed as investors" : "is listed as an investor"} in ${company.name}.`
                     : `${company.name} has an accelerator relationship with ${organisationNames}.`
 
@@ -506,13 +545,13 @@ function getDataGuessQuestion(): DataGuessQuestion | undefined{
             sources: matches.flatMap((match) =>
                 addSource(match.source_url, `${company.name} relationship`)
             ),
-            context_image: getCompanyImage(company.id),
-            compact_image: q.relationship_type === "historical_acquisition"
+            context_image: getNonLogoCompanyImage(company.id),
+            compact_image: question.relationship_type === "historical_acquisition"
         }
     }
 
-    if (q.type === "former_name" && typeof q.company === "string"){
-        const company = companies.find((candidate) => candidate.id === q.company)
+    if (question.type === "former_name" && typeof question.company === "string"){
+        const company = companies.find((candidate) => candidate.id === question.company)
         const formerNames = company?.former_names ?? []
         if (!company || formerNames.length === 0){
             return undefined
@@ -526,13 +565,13 @@ function getDataGuessQuestion(): DataGuessQuestion | undefined{
             sources: formerNames.flatMap((formerName) =>
                 addSource(formerName.source_url, `${company.name} former name`)
             ),
-            context_image: getCompanyImage(company.id),
+            context_image: getNonLogoCompanyImage(company.id),
             compact_image: true
         }
     }
 
-    if (q.type === "brand_phrase" && typeof q.company === "string"){
-        const company = companies.find((candidate) => candidate.id === q.company)
+    if (question.type === "brand_phrase" && typeof question.company === "string"){
+        const company = companies.find((candidate) => candidate.id === question.company)
         const phrase = company?.brand_phrase
         if (!company || !phrase || typeof phrase.tagline !== "string"){
             return undefined
@@ -544,10 +583,101 @@ function getDataGuessQuestion(): DataGuessQuestion | undefined{
             accepted_answers: [company.name, company.id],
             answer_text: `${company.name} used "${phrase.tagline}" as a ${(phrase.phrase_type ?? "brand phrase").replace(/_/g, " ")}.`,
             sources: addSource(phrase.source_url, `${company.name} brand phrase`),
-            context_image: getCompanyImage(company.id)
+            context_image: getNonLogoCompanyImage(company.id, "founders")
         }
     }
 
+    return undefined
+}
+function getQuestionReviewPrompt(question: (typeof questions)[number], index: number){
+    if (isDataGuessType(question.type)){
+        return getDataGuessQuestion(question)?.prompt
+            ?? `Question ${index + 1}: ${question.type.replace(/_/g, " ")}`
+    }
+
+    const companyName = getCompanyDisplayName(question.company)
+    if (question.type === "valuation"){
+        return "Which company had the greater valuation in 2026?"
+    }
+    if (question.type === "revenue"){
+        return `Guess ${companyName}'s revenue in ${question.year ?? "the listed year"}`
+    }
+    if (question.type === "founders"){
+        return `Name a founder of ${companyName}`
+    }
+    if (question.type === "vc_company"){
+        return "Name a company backed by Y Combinator"
+    }
+    if (question.type === "country"){
+        return `Which country or region is ${companyName} from?`
+    }
+    if (question.type === "chronological"){
+        return "Put the companies in founding-date order"
+    }
+    if (question.type === "conglomerate"){
+        return "Match each company to its parent conglomerate"
+    }
+    if (question.type === "ipo_year"){
+        return `What year did ${companyName} go public?`
+    }
+    if (question.type === "employee_count"){
+        return `How many employees does ${companyName} have?`
+    }
+    return `Question ${index + 1}`
+}
+function getQuestionReviewAnswer(question: (typeof questions)[number]){
+    if (isDataGuessType(question.type)){
+        return getDataGuessQuestion(question)?.answer_text
+    }
+    if (question.type === "valuation" && typeof question.answer === "string"){
+        return `${getCompanyDisplayName(question.answer)} had the greater valuation.`
+    }
+    if (question.type === "revenue" && typeof question.company === "string"){
+        const revenue = revenues.find((info) =>
+            info.company_id === question.company
+            && info.fiscal_year === Number(question.year)
+        )
+        return revenue
+            ? `${getCompanyDisplayName(question.company)} reported $${shortNumber(revenue.revenue)} in ${question.year}.`
+            : undefined
+    }
+    if (question.type === "founders" && typeof question.company === "string"){
+        const founders = companies.find((company) => company.id === question.company)?.founders
+        return founders?.length ? `Founder${founders.length === 1 ? "" : "s"}: ${founders.join(", ")}.` : undefined
+    }
+    if (question.type === "country" && typeof question.company === "string"){
+        const countryCode = companies.find((company) => company.id === question.company)?.country_of_origin
+        const countryName = countryRegions.regions.find((region) => region.code === countryCode)?.name
+        return countryName ? `Country or region: ${countryName}.` : undefined
+    }
+    if (question.type === "chronological" && Array.isArray(question.answer)){
+        const orderedCompanies = question.answer
+            .filter((companyId): companyId is string => typeof companyId === "string")
+            .map((companyId) => companies.find((company) => company.id === companyId))
+            .filter((company) => company !== undefined)
+        return orderedCompanies.length
+            ? `Order: ${orderedCompanies.map((company) => `${company.name} (${company.founding_year})`).join(" → ")}.`
+            : undefined
+    }
+    if (question.type === "conglomerate"){
+        const organisationIds = question.conglomerates ?? []
+        const memberLists = organisationIds.map((organisationId) => {
+            const members = (question.companies ?? [])
+                .filter((companyId) => getConglomerateParent(companyId, organisationIds) === organisationId)
+                .map(getCompanyDisplayName)
+            return `${getCompanyDisplayName(organisationId)}: ${members.join(", ")}`
+        })
+        return memberLists.length ? `${memberLists.join(" · ")}.` : undefined
+    }
+    if (question.type === "ipo_year" && typeof question.answer === "number"){
+        return `IPO year: ${question.answer}.`
+    }
+    if (question.type === "employee_count" && typeof question.company === "string"){
+        const estimate = getEmployeeCountData(question.company)
+        return estimate
+            ? `Estimated employees: ${estimate.value.toLocaleString()} (as of ${estimate.as_of}).`
+            : undefined
+    }
     return undefined
 }
 function getModificationLabel(modifications: string){
@@ -925,6 +1055,9 @@ function checkCountryAnswer(){
     if (!countryInput || !countryCompany?.country_of_origin){
         return
     }
+    if (!hasInputAnswer(countryInput)){
+        return
+    }
 
     const response = countryInput.value.trim().toLocaleLowerCase()
     const countryCode = countryCompany.country_of_origin
@@ -955,7 +1088,34 @@ function checkAnswer(response:string){
             answerState = false
         }
 }}
+function skipToMockResults(){
+    if (!import.meta.env.DEV){
+        return
+    }
+
+    const mockResults: Record<number, boolean> = {}
+    let mockScore = 0
+    questions.forEach((question, index) => {
+        const isCorrect = index % 3 !== 1
+        mockResults[index] = isCorrect
+        if (isCorrect){
+            mockScore += question.type === "vc_company" ? 2 : 1
+        }
+    })
+
+    questionResults = mockResults
+    score = mockScore
+    isQuizComplete = true
+}
 function nextQuestion(){
+    if (isQuizComplete){
+        return
+    }
+    if (currentIndex >= questions.length - 1){
+        isQuizComplete = true
+        return
+    }
+
     for (const input of [
         revenueInput,
         founderInput,
@@ -1024,7 +1184,45 @@ async function focusQuestionInput(){
     }
 }
 
-function handleAnswerKeydown(event: KeyboardEvent, submitAnswer: () => void){
+onMount(() => {
+    void focusQuestionInput()
+})
+
+function submitCurrentAnswer(){
+    if (isCheckingVcAnswer){
+        return
+    }
+
+    if (q.type === "revenue"){
+        checkRevenueAnswer()
+    }
+    else if (q.type === "founders"){
+        checkFounderAnswer()
+    }
+    else if (q.type === "vc_company"){
+        void checkVcCompanyAnswer()
+    }
+    else if (q.type === "country"){
+        checkCountryAnswer()
+    }
+    else if (q.type === "ipo_year"){
+        checkIpoYearAnswer()
+    }
+    else if (q.type === "employee_count"){
+        checkEmployeeCountAnswer()
+    }
+    else if (q.type === "chronological"){
+        checkChronologyAnswer()
+    }
+    else if (q.type === "conglomerate"){
+        checkConglomerateAnswer()
+    }
+    else if (dataGuessQuestion){
+        checkDataGuessAnswer()
+    }
+}
+
+function handleAnswerKeydown(event: KeyboardEvent){
     if (event.key !== "Enter"){
         return
     }
@@ -1035,7 +1233,7 @@ function handleAnswerKeydown(event: KeyboardEvent, submitAnswer: () => void){
         return
     }
 
-    submitAnswer()
+    submitCurrentAnswer()
 }
 
 function handleQuestionKeydown(event: KeyboardEvent){
@@ -1052,7 +1250,11 @@ function handleQuestionKeydown(event: KeyboardEvent){
     if (answerState || (q.type === "valuation" && alreadySelected)){
         event.preventDefault()
         nextQuestion()
+        return
     }
+
+    event.preventDefault()
+    submitCurrentAnswer()
 }
 
 function handleValuationKeydown(event: KeyboardEvent){
@@ -1360,7 +1562,7 @@ function getOrdinalEnding(day:number): string {
                 </figure>
         {/if}
 {/snippet}
-<svelte:window onmousemove={mouseMove} ondrag={mouseMove} onkeydown={handleQuestionKeydown} />
+<svelte:window onmousemove={mouseMove} ondrag={mouseMove} ondragover={mouseMove} onkeydown={handleQuestionKeydown} />
 
 <div class="custom-cursor" class:is-hovering={isHovering} class:is-selecting={isSelecting} class:is-dragging={isDraggingCompany} style="left:{x}px; top:{y}px"></div>
 
@@ -1368,10 +1570,6 @@ function getOrdinalEnding(day:number): string {
         <DateComponent />
         <div class="question-header">
             <div class="quiz-progress" role="group" aria-label="Quiz progress">
-                <div class="quiz-progress-heading">
-                    <span>Progress</span>
-                    <span>Question {currentIndex + 1} of {questions.length}</span>
-                </div>
                 <ol class="quiz-progress-segments" aria-label="Question results">
                     {#each questions as _, index}
                         {@const result = questionResults[index]}
@@ -1383,8 +1581,56 @@ function getOrdinalEnding(day:number): string {
                     {/each}
                 </ol>
             </div>
+            {#if import.meta.env.DEV}
+                    <button onclick={skipToMockResults}>Skip to mock results</button>
+            {/if}
         </div>
+            {#if isQuizComplete}
+                    <section class="quiz-complete" aria-labelledby="quiz-complete-title">
+                            <div class="quiz-confetti-layer" aria-hidden="true">
+                                    {#each confettiPieces as piece}
+                                            <span
+                                                    class="quiz-confetti-piece"
+                                                    style={`--confetti-left:${piece.left};--confetti-delay:${piece.delay};--confetti-duration:${piece.duration};--confetti-color:${piece.color};--confetti-drift:${piece.drift}`}
+                                            ></span>
+                                    {/each}
+                            </div>
+                            <h1 id="quiz-complete-title">Today's challenge complete!</h1>
+                            <p class="quiz-final-score">
+                                    <strong>{score}</strong>
+                                    <span>/ {maxPossibleScore}</span>
+                            </p>
+                            <p class="quiz-final-summary">
+                                    {Object.values(questionResults).filter(Boolean).length} of {questions.length} questions correct
+                            </p>
+                            <ol class="quiz-review-list">
+                                    {#each questions as question, index}
+                                            {@const result = questionResults[index]}
+                                            {@const reviewAnswer = getQuestionReviewAnswer(question)}
+                                            <li class:review-correct={result === true} class:review-incorrect={result === false}>
+                                                    <div class="quiz-review-heading">
+                                                    <span>Question {index + 1}</span>
+                                                            <strong
+                                                                    class:review-icon-correct={result === true}
+                                                                    class:review-icon-incorrect={result === false}
+                                                                    aria-label={result === true ? "Correct" : result === false ? "Incorrect" : "Not answered"}
+                                                            >
+                                                                    <span class="quiz-result-symbol" aria-hidden="true">
+                                                                            {result === true ? "check" : result === false ? "close" : "remove"}
+                                                                    </span>
+                                                            </strong>
+                                                    </div>
+                                                    <p>{getQuestionReviewPrompt(question, index)}</p>
+                                                    {#if reviewAnswer}
+                                                            <p class="quiz-review-answer">{reviewAnswer}</p>
+                                                    {/if}
+                                            </li>
+                                    {/each}
+                            </ol>
+                    </section>
+            {:else}
             <section class={q.type}>
+                        <p class="question-count-label">Question {currentIndex + 1} of {questions.length}</p>
 
                         {#if q.type === "valuation"}
                                 <h1 id="question-title">Which company had a greater valuation in 2026?</h1>
@@ -1409,7 +1655,7 @@ function getOrdinalEnding(day:number): string {
                         {#if q.type === "revenue"}
                                 <h1 id="question-title">Guess the revenue of {getCompanyDisplayName(q.company)}, {q.year} (USD)</h1>
                                 {@render attributedQuestionImage(typeof q.company === "string" ? getCompanyImage(q.company) : undefined, true)}
-                                <input type="number" min="0" step="1" inputmode="numeric" bind:this={revenueInput} onkeydown={(event) => handleAnswerKeydown(event, checkRevenueAnswer)} class:correct={answerState && revenueAnswerCorrect} class:incorrect={answerState && !revenueAnswerCorrect} />
+                                <input type="number" min="0" step="1" inputmode="numeric" required bind:this={revenueInput} onkeydown={handleAnswerKeydown} class:correct={answerState && revenueAnswerCorrect} class:incorrect={answerState && !revenueAnswerCorrect} />
                                 <p>Your answer is accepted if it is within $10,000,000 of the actual revenue.</p>
                                 {#if !answerState}
                                 <button onclick={checkRevenueAnswer}>Enter</button>
@@ -1436,8 +1682,9 @@ function getOrdinalEnding(day:number): string {
                                                 max="2100"
                                                 step="1"
                                                 inputmode="numeric"
+                                                required
                                                 bind:this={ipoYearInput}
-                                                onkeydown={(event) => handleAnswerKeydown(event, checkIpoYearAnswer)}
+                                                onkeydown={handleAnswerKeydown}
                                                 class:correct={answerState && ipoYearAnswerCorrect}
                                                 class:incorrect={answerState && !ipoYearAnswerCorrect}
                                         />
@@ -1467,8 +1714,9 @@ function getOrdinalEnding(day:number): string {
                                                 min="0"
                                                 step="1"
                                                 inputmode="numeric"
+                                                required
                                                 bind:this={employeeCountInput}
-                                                onkeydown={(event) => handleAnswerKeydown(event, checkEmployeeCountAnswer)}
+                                                onkeydown={handleAnswerKeydown}
                                                 class:correct={answerState && employeeCountAnswerCorrect}
                                                 class:incorrect={answerState && !employeeCountAnswerCorrect}
                                         />
@@ -1505,9 +1753,10 @@ function getOrdinalEnding(day:number): string {
                                 {/if}
                                 <input
                                         type={dataGuessQuestion.input_type}
+                                        required
                                         bind:this={dataGuessInput}
                                         aria-label="Your answer"
-                                        onkeydown={(event) => handleAnswerKeydown(event, checkDataGuessAnswer)}
+                                        onkeydown={handleAnswerKeydown}
                                         class:correct={answerState && dataGuessAnswerCorrect}
                                         class:incorrect={answerState && !dataGuessAnswerCorrect}
                                 />
@@ -1540,7 +1789,7 @@ function getOrdinalEnding(day:number): string {
                                                 {founderCompany.founders.length === 1 ? "Name the founder of" : "Name a founder of"} {founderCompany.name}
                                         </h1>
                                         {@render attributedQuestionImage(getCompanyImage(founderCompany.id), true)}
-                                        <input bind:this={founderInput} onkeydown={(event) => handleAnswerKeydown(event, checkFounderAnswer)} class:correct={answerState && founderAnswerCorrect} class:incorrect={answerState && !founderAnswerCorrect} />
+                                        <input required bind:this={founderInput} onkeydown={handleAnswerKeydown} class:correct={answerState && founderAnswerCorrect} class:incorrect={answerState && !founderAnswerCorrect} />
                                         {#if !answerState}
                                                 <button onclick={checkFounderAnswer}>Enter</button>
                                         {:else}
@@ -1560,7 +1809,8 @@ function getOrdinalEnding(day:number): string {
                                 <p>Rarer answers earn more points: 1 for common, 2 for uncommon, and 3 for niche.</p>
                                 <input
                                     bind:this={vcInput}
-                                    onkeydown={(event) => handleAnswerKeydown(event, checkVcCompanyAnswer)}
+                                    required
+                                    onkeydown={handleAnswerKeydown}
                                     readonly={isCheckingVcAnswer || answerState}
                                     class:correct={answerState && vcAnswerCorrect}
                                     class:incorrect={answerState && !vcAnswerCorrect}
@@ -1595,7 +1845,7 @@ function getOrdinalEnding(day:number): string {
                                 {#if countryCompany && countryCompany.country_of_origin && countryRegion}
                                         <h1 id="question-title">Which country or region is {countryCompany.name} from?</h1>
                                         {@render attributedQuestionImage(getCompanyImage(countryCompany.id), true)}
-                                        <input bind:this={countryInput} onkeydown={(event) => handleAnswerKeydown(event, checkCountryAnswer)} class:correct={answerState && countryAnswerCorrect} class:incorrect={answerState && !countryAnswerCorrect} />
+                                        <input required bind:this={countryInput} onkeydown={handleAnswerKeydown} class:correct={answerState && countryAnswerCorrect} class:incorrect={answerState && !countryAnswerCorrect} />
                                         {#if !answerState}
                                                 <button onclick={checkCountryAnswer}>Enter</button>
                                         {:else}
@@ -1685,7 +1935,7 @@ function getOrdinalEnding(day:number): string {
                                         <span class="chronology-direction-arrow">↓</span>
                                         <span>Most recently founded</span>
                                 </div>
-                                <ol class="chronological-list">
+                                <ol class="chronological-list" class:has-answer={answerState}>
                                         {#each chronologicalCompanies as company, index (company.id)}
                                                 {@const companyImage = getCompanyImage(company.id)}
                                                 <li
@@ -1709,7 +1959,7 @@ function getOrdinalEnding(day:number): string {
                                                                 <div class="chronological-item">
                                                                         <figure class="chronological-card">
                                                                                 <figcaption class="chronological-card-main" class:has-image={companyImage !== undefined}>
-                                                                                        <span class="chronological-position">{String(index + 1).padStart(2, "0")}</span>
+                                                                                        <span class="chronological-position">{index + 1}</span>
                                                                                         {#if companyImage}
                                                                                                 <div
                                                                                                         class="chronological-image"
@@ -1719,6 +1969,7 @@ function getOrdinalEnding(day:number): string {
                                                                                                         <img
                                                                                                                 src={companyImage.url}
                                                                                                                 alt={companyImage.subject}
+                                                                                                                draggable="false"
                                                                                                                 onload={(event) => detectWhiteLogo(event, company.id)}
                                                                                                                 class:is-white-logo={whiteLogoCompanyIds.includes(company.id)}
                                                                                                         />
@@ -1768,11 +2019,19 @@ function getOrdinalEnding(day:number): string {
                         {/if}
 
             </section>
-            
+            {/if}
+
         </section>
 
 
 <style>
+.page{
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.page input{
+    box-shadow: none;
+}
 .valuation,
 .revenue,
 .founders,
@@ -1812,7 +2071,6 @@ function getOrdinalEnding(day:number): string {
     color:#fff;
     border-radius: 10px;
     border: 1px solid #e0e0e0;    
-    box-shadow: inset 0px 0px 5px rgba(255, 255, 255, 0.621);
     position: relative;
     z-index: 2147483646;
 
@@ -1909,7 +2167,6 @@ function getOrdinalEnding(day:number): string {
 .incorrect{
         background-color: var(--quiz-incorrect-background);
         border-color: var(--quiz-incorrect-border);
-        box-shadow: inset 0px 2px 4px rgba(255, 255, 255, 0.1);
         color: var(--quiz-incorrect-color);
 
 }
@@ -1941,33 +2198,176 @@ function getOrdinalEnding(day:number): string {
     width: 18rem;
     box-sizing: border-box;
 }
-.quiz-progress-heading{
+.question-count-label{
     color: #5d6470;
-    display: flex;
     font-size: 0.75rem;
-    justify-content: space-between;
-    margin-bottom: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    margin: 0 0 6px;
+    text-align: center;
 }
 .quiz-progress-segments{
     display: flex;
-    gap: 4px;
+    gap: 2px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 .quiz-progress-segments li{
     background: #d3d0c9;
-    border-radius: 999px;
+    border-radius: 0;
     flex: 1;
     height: 8px;
     min-width: 0;
     transition: background-color 180ms ease;
+}
+.quiz-progress-segments li:first-child{
+    border-radius: 999px 0 0 999px;
+}
+.quiz-progress-segments li:last-child{
+    border-radius: 0 999px 999px 0;
+}
+.quiz-progress-segments li:only-child{
+    border-radius: 999px;
 }
 .quiz-progress-segments li.is-correct{
     background: #2f8f4e;
 }
 .quiz-progress-segments li.is-incorrect{
     background: #c83d3d;
+}
+.quiz-complete{
+    background: #fffdfa;
+    border: 1px solid #e6e5e1;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(37, 39, 47, 0.08);
+    box-sizing: border-box;
+    padding: clamp(16px, 3vw, 26px);
+    position: relative;
+    text-align: left;
+    width: min(90%, 700px);
+}
+.quiz-complete > h1,
+.quiz-final-score,
+.quiz-final-summary{
+    margin: 0 0 10px;
+    text-align: center;
+}
+.quiz-final-score{
+    align-items: baseline;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+.quiz-final-score strong{
+    color: #2f8f4e;
+    font-size: clamp(3rem, 9vw, 5rem);
+    font-family: 'Forum', Georgia, serif;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+.quiz-final-score span{
+    color: #5d6470;
+    font-size: 1.3rem;
+    font-family: 'Forum', Georgia, serif;
+}
+.quiz-review-list{
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.quiz-review-list li{
+    background: #f7f6f2;
+    border: 1px solid #e6e5e1;
+    border-radius: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    padding: 10px 12px;
+}
+.quiz-review-list li.review-correct{
+    background: #eef6ef;
+}
+.quiz-review-list li.review-incorrect{
+    background: #fbefed;
+}
+.quiz-review-heading{
+    color: #565b63;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+.quiz-review-heading > span{
+    font-family: 'Forum', Georgia, serif;
+}
+.quiz-review-heading strong{
+    align-items: center;
+    background: #e8e6e1;
+    border-radius: 50%;
+    color: #33343a;
+    display: inline-flex;
+    height: 24px;
+    justify-content: center;
+    line-height: 1;
+    width: 24px;
+}
+.quiz-result-symbol{
+    font-family: "Material Symbols Outlined";
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 1;
+    font-variation-settings: "FILL" 0, "GRAD" 0, "opsz" 20, "wght" 300;
+}
+.quiz-review-heading strong.review-icon-correct{
+    background: #dce9df;
+    color: #31563a;
+}
+.quiz-review-heading strong.review-icon-incorrect{
+    background: #efc3bf;
+    color: #7c4540;
+}
+.quiz-review-list p{
+    font-size: 0.85rem;
+    margin: 6px 0 0;
+}
+.quiz-review-answer{
+    color: #5d6470;
+}
+.quiz-confetti-layer{
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: fixed;
+    z-index: 20;
+}
+.quiz-confetti-piece{
+    animation: quiz-confetti-fall var(--confetti-duration) linear var(--confetti-delay) both;
+    background: var(--confetti-color);
+    border-radius: 2px;
+    height: 12px;
+    left: var(--confetti-left);
+    position: absolute;
+    top: -14px;
+    width: 8px;
+}
+@keyframes quiz-confetti-fall{
+    0%{
+        opacity: 0;
+        transform: translate3d(0, -10px, 0) rotate(0);
+    }
+    10%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+        transform: translate3d(var(--confetti-drift), 110vh, 0) rotate(720deg);
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    .quiz-confetti-layer{
+        display: none;
+    }
 }
 .question-header{
     display:flex;
@@ -2038,12 +2438,11 @@ function getOrdinalEnding(day:number): string {
     min-height: 72px;
     padding: 10px 12px;
     text-align: left;
-    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease;
 }
 .conglomerate-bin.is-drag-over{
     background: #e8e8e8;
     border-color: #aaa;
-    box-shadow: inset 0 0 0 1px rgba(90, 90, 90, 0.08), 0 5px 16px rgba(37, 39, 47, 0.08);
 }
 .conglomerate-bin h2{
     border-bottom: 1px solid #ece9e3;
@@ -2063,12 +2462,11 @@ function getOrdinalEnding(day:number): string {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     padding: 8px 12px;
     text-align: left;
-    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+    transition: border-color 160ms ease, transform 160ms ease;
     user-select: none;
 }
 .conglomerate-chip:hover{
     border-color: #cbc5ba;
-    box-shadow: 0 4px 10px rgba(37, 39, 47, 0.1);
     transform: translateY(-1px);
 }
 .conglomerate-chip:active{
@@ -2096,6 +2494,9 @@ function getOrdinalEnding(day:number): string {
     padding: 0;
     width: 100%;
 }
+.chronological-list.has-answer{
+    padding-top: 18px;
+}
 .chronological-entry{
     list-style: none;
     min-width: 0;
@@ -2111,20 +2512,19 @@ function getOrdinalEnding(day:number): string {
     background: linear-gradient(135deg, #fff 0%, #fcfbf8 100%);
     border: 1px solid #e6e5e1;
     border-radius: 14px;
+    box-shadow: 0 5px 16px rgba(37, 39, 47, 0.07), 0 1px 2px rgba(37, 39, 47, 0.04);
     box-sizing: border-box;
     color: #20242c;
     height: 100%;
     padding: clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px) 0;
-    box-shadow: 0 5px 16px rgba(37, 39, 47, 0.07), 0 1px 2px rgba(37, 39, 47, 0.04);
-    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    position: relative;
+    transition: border-color 180ms ease, transform 180ms ease;
 }
 .chronological-item:hover{
     border-color: #d7d2ca;
-    box-shadow: 0 9px 24px rgba(37, 39, 47, 0.11), 0 2px 5px rgba(37, 39, 47, 0.05);
     transform: translateY(-1px);
 }
 .chronological-item:active{
-    box-shadow: 0 4px 12px rgba(37, 39, 47, 0.09);
     transform: translateY(0);
 }
 .chronological-drop-placeholder{
@@ -2184,6 +2584,8 @@ function getOrdinalEnding(day:number): string {
     object-fit: cover;
     object-position: center;
     width: 80px;
+    -webkit-user-drag: none;
+    user-select: none;
 }
 .chronological-image:not(.is-logo) img{
     border-radius: 50%;
@@ -2227,8 +2629,14 @@ function getOrdinalEnding(day:number): string {
     color: #9c4a20;
     display: inline-flex;
     gap: 7px;
-    margin-top: 6px;
+    left: 50%;
+    margin: 0;
     padding: 3px 9px;
+    position: absolute;
+    top: 0;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 1;
 }
 .chronological-card .chronology-year.correct-position{
     background: var(--quiz-correct-background);
@@ -2274,6 +2682,7 @@ function getOrdinalEnding(day:number): string {
 }
 .chronology-direction-arrow{
     color: #a0a9b8;
+    display: inline-block;
     font-size: 0.8rem;
     line-height: 1;
 }
@@ -2303,11 +2712,90 @@ function getOrdinalEnding(day:number): string {
     box-sizing: border-box;
     width: 100%;
 }
-@media (max-width: 520px){
+@media (min-width: 840px){
     .chronological-list{
-        grid-template-rows: repeat(4, minmax(160px, 1fr));
+        align-items: start;
+        flex: 0 0 auto;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: auto;
+        height: auto;
         max-height: none;
     }
+    .chronological-entry{
+        align-self: start;
+        aspect-ratio: 1 / 1;
+    }
+    .chronological-card-main,
+    .chronological-card-main.has-image{
+        align-content: start;
+        align-items: center;
+        display: grid;
+        gap: 4px 12px;
+        grid-template-columns: 42px minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        padding: clamp(8px, 1vw, 12px);
+    }
+    .chronological-item{
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+        height: auto;
+    }
+    .chronological-position{
+        border-radius: 50%;
+        font-size: 0.9rem;
+        grid-column: 1;
+        grid-row: 1;
+        height: 28px;
+        justify-self: center;
+        width: 28px;
+    }
+    .chronological-copy{
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+    }
+    .chronological-image,
+    .chronological-image img{
+        height: clamp(54px, 6vw, 76px);
+        width: clamp(54px, 6vw, 76px);
+    }
+    .chronological-image{
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+    }
+    .chronological-image.is-logo img{
+        max-height: 68px;
+        max-width: 72px;
+    }
+    .chronological-card h2{
+        font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+        overflow-wrap: anywhere;
+    }
+    .chronological-card .chronology-year{
+        gap: 8px;
+        padding: 5px 12px;
+    }
+    .chronological-card .chronology-year span{
+        font-size: 0.9rem;
+    }
+    .chronological-card .chronology-year strong{
+        font-size: 1.05rem;
+    }
+    .chronology-direction-arrow{
+        transform: rotate(-90deg);
+    }
+}
+@media (max-width: 839px){
+    .chronological-list{
+        flex: 0 0 auto;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(4, minmax(160px, auto));
+        height: auto;
+        max-height: none;
+    }
+}
+@media (max-width: 520px){
     .chronological-card h2{
         font-size: 1.6rem;
     }
