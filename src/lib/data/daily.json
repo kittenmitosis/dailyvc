@@ -1,87 +1,2239 @@
 [
-   
   {
     "id": "13-12-2026",
-    "date":"13",
-    "month":"12",
-    "year":"2026",
-    "questions":[
-        {"id":1,
-        "type":"valuation",
-        "companies":["cluely","tesla"],
-         "answer": "cluely"
-    },
-           {"id":2, 
-        "type":"revenue",
-        "company":"spacex",
-        "year":2025
-    },
-           {"id":3,
-        "type":"founders",
-        "company":"cluely"
-    },
-           {"id":4,
-        "type":"vc_company"
-    },
-           {"id":5,
-        "type":"country",
-        "company":"cluely"
-    },
-           {"id":6,
-        "type":"chronological",
-        "companies":["airbnb","tesla","netflix","apple"],
-        "answer":["apple","netflix","tesla","airbnb"]
-    },
-              {"id":7,
-           "type":"conglomerate",
-           "conglomerates":["google","microsoft"],
-           "companies":["youtube","waze","github","linkedin"]
-    },
-              {"id":8,
-           "type":"ipo_year",
-           "company":"airbnb",
-           "answer":2020
-    },
-              {"id":9,
-           "type":"employee_count",
-           "company":"airbnb",
-           "tolerance_percent":10
-    },
-              {"id":10,
-           "type":"stock_ticker",
-           "company":"airbnb"
-    },
-              {"id":11,
-           "type":"founder_company",
-           "founder":"Brian Chesky"
-    },
-              {"id":12,
-           "type":"failure_year",
-           "company":"quibi"
-    },
-              {"id":13,
-           "type":"image_identification",
-           "company":"airbus",
-           "image_kind":"products"
-    },
-              {"id":14,
-           "type":"relationship_match",
-           "company":"anduril",
-           "relationship_type":"investor"
-    },
-              {"id":15,
-           "type":"relationship_match",
-           "company":"audible",
-           "relationship_type":"historical_acquisition"
-    },
-              {"id":16,
-           "type":"former_name",
-           "company":"airbnb"
-    },
-              {"id":17,
-           "type":"brand_phrase",
-           "company":"airbnb"
-    }
+    "date": "13",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founders",
+        "company": "cluely"
+      },
+      {
+        "id": 2,
+        "type": "country",
+        "company": "cluely"
+      },
+      {
+        "id": 3,
+        "type": "chronological",
+        "companies": [
+          "airbnb",
+          "tesla",
+          "netflix",
+          "apple"
+        ],
+        "answer": [
+          "apple",
+          "netflix",
+          "tesla",
+          "airbnb"
+        ]
+      },
+      {
+        "id": 4,
+        "type": "ipo_year",
+        "company": "airbnb",
+        "answer": 2020
+      },
+      {
+        "id": 5,
+        "type": "employee_count",
+        "company": "airbnb",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 6,
+        "type": "image_identification",
+        "company": "airbus",
+        "image_kind": "products"
+      },
+      {
+        "id": 7,
+        "type": "brand_phrase",
+        "company": "airbnb"
+      }
+    ]
+  },
+  {
+    "id": "21-12-2026",
+    "date": "21",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founders",
+        "company": "shopify"
+      },
+      {
+        "id": 2,
+        "type": "country",
+        "company": "kraken"
+      },
+      {
+        "id": 3,
+        "type": "chronological",
+        "companies": [
+          "github",
+          "microsoft",
+          "rappi",
+          "synthesia"
+        ],
+        "answer": [
+          "microsoft",
+          "github",
+          "rappi",
+          "synthesia"
+        ]
+      },
+      {
+        "id": 4,
+        "type": "image_identification",
+        "company": "anki",
+        "image_kind": "products"
+      },
+      {
+        "id": 5,
+        "type": "relationship_match",
+        "company": "stripe",
+        "relationship_type": "investor"
+      },
+      {
+        "id": 6,
+        "type": "revenue",
+        "company": "towersemiconductor",
+        "year": 2025
+      },
+      {
+        "id": 7,
+        "type": "former_name",
+        "company": "apple"
+      }
+    ]
+  },
+  {
+    "id": "22-12-2026",
+    "date": "22",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "brand_phrase",
+        "company": "ycombinator"
+      },
+      {
+        "id": 2,
+        "type": "employee_count",
+        "company": "stripe",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 3,
+        "type": "stock_ticker",
+        "company": "adobe"
+      },
+      {
+        "id": 4,
+        "type": "failure_year",
+        "company": "convoy"
+      },
+      {
+        "id": 5,
+        "type": "founder_company",
+        "founder": "Steffen Tjerrild"
+      },
+      {
+        "id": 6,
+        "type": "founders",
+        "company": "deliveroo"
+      },
+      {
+        "id": 7,
+        "type": "country",
+        "company": "ycombinator"
+      }
+    ]
+  },
+  {
+    "id": "23-12-2026",
+    "date": "23",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "chronological",
+        "companies": [
+          "redhat",
+          "valve",
+          "planetlabs",
+          "huggingface"
+        ],
+        "answer": [
+          "redhat",
+          "valve",
+          "planetlabs",
+          "huggingface"
+        ]
+      },
+      {
+        "id": 2,
+        "type": "image_identification",
+        "company": "beatselectronics",
+        "image_kind": "products"
+      },
+      {
+        "id": 3,
+        "type": "relationship_match",
+        "company": "perplexity",
+        "relationship_type": "investor"
+      },
+      {
+        "id": 4,
+        "type": "revenue",
+        "company": "roblox",
+        "year": 2025
+      },
+      {
+        "id": 5,
+        "type": "former_name",
+        "company": "airbnb"
+      },
+      {
+        "id": 6,
+        "type": "brand_phrase",
+        "company": "github"
+      },
+      {
+        "id": 7,
+        "type": "employee_count",
+        "company": "instacart",
+        "tolerance_percent": 10
+      }
+    ]
+  },
+  {
+    "id": "24-12-2026",
+    "date": "24",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "stock_ticker",
+        "company": "tripadvisor"
+      },
+      {
+        "id": 2,
+        "type": "failure_year",
+        "company": "napster"
+      },
+      {
+        "id": 3,
+        "type": "founder_company",
+        "founder": "Trae Stephens"
+      },
+      {
+        "id": 4,
+        "type": "founders",
+        "company": "mojang"
+      },
+      {
+        "id": 5,
+        "type": "country",
+        "company": "razorpay"
+      },
+      {
+        "id": 6,
+        "type": "chronological",
+        "companies": [
+          "skydio",
+          "gitlab",
+          "stability",
+          "stripe"
+        ],
+        "answer": [
+          "stripe",
+          "gitlab",
+          "skydio",
+          "stability"
+        ]
+      },
+      {
+        "id": 7,
+        "type": "image_identification",
+        "company": "bird",
+        "image_kind": "products"
+      }
+    ]
+  },
+  {
+    "id": "25-12-2026",
+    "date": "25",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "relationship_match",
+        "company": "clever",
+        "relationship_type": "accelerator"
+      },
+      {
+        "id": 2,
+        "type": "revenue",
+        "company": "nvidia",
+        "year": 2025
+      },
+      {
+        "id": 3,
+        "type": "former_name",
+        "company": "chewy"
+      },
+      {
+        "id": 4,
+        "type": "brand_phrase",
+        "company": "tesla"
+      },
+      {
+        "id": 5,
+        "type": "employee_count",
+        "company": "dropbox",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 6,
+        "type": "stock_ticker",
+        "company": "arm"
+      },
+      {
+        "id": 7,
+        "type": "failure_year",
+        "company": "arivale"
+      }
+    ]
+  },
+  {
+    "id": "26-12-2026",
+    "date": "26",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founder_company",
+        "founder": "Nadiem Makarim"
+      },
+      {
+        "id": 2,
+        "type": "founders",
+        "company": "square"
+      },
+      {
+        "id": 3,
+        "type": "country",
+        "company": "coursera"
+      },
+      {
+        "id": 4,
+        "type": "chronological",
+        "companies": [
+          "mixpanel",
+          "thinkingmachineslab",
+          "nio",
+          "waze"
+        ],
+        "answer": [
+          "waze",
+          "mixpanel",
+          "nio",
+          "thinkingmachineslab"
+        ]
+      },
+      {
+        "id": 5,
+        "type": "image_identification",
+        "company": "ciena",
+        "image_kind": "products"
+      },
+      {
+        "id": 6,
+        "type": "relationship_match",
+        "company": "fitbit",
+        "relationship_type": "historical_parent"
+      },
+      {
+        "id": 7,
+        "type": "revenue",
+        "company": "verisk",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "27-12-2026",
+    "date": "27",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "former_name",
+        "company": "aol"
+      },
+      {
+        "id": 2,
+        "type": "brand_phrase",
+        "company": "adobe"
+      },
+      {
+        "id": 3,
+        "type": "employee_count",
+        "company": "microsoft",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 4,
+        "type": "stock_ticker",
+        "company": "dropbox"
+      },
+      {
+        "id": 5,
+        "type": "failure_year",
+        "company": "kittyhawk"
+      },
+      {
+        "id": 6,
+        "type": "founder_company",
+        "founder": "Keenan Wyrobek"
+      },
+      {
+        "id": 7,
+        "type": "founders",
+        "company": "postman"
+      }
+    ]
+  },
+  {
+    "id": "28-12-2026",
+    "date": "28",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "country",
+        "company": "ftx"
+      },
+      {
+        "id": 2,
+        "type": "chronological",
+        "companies": [
+          "sendgrid",
+          "nokia",
+          "twilio",
+          "justeat"
+        ],
+        "answer": [
+          "nokia",
+          "justeat",
+          "twilio",
+          "sendgrid"
+        ]
+      },
+      {
+        "id": 3,
+        "type": "image_identification",
+        "company": "firstsolar",
+        "image_kind": "products"
+      },
+      {
+        "id": 4,
+        "type": "relationship_match",
+        "company": "optimizely",
+        "relationship_type": "accelerator"
+      },
+      {
+        "id": 5,
+        "type": "revenue",
+        "company": "cloudflare",
+        "year": 2025
+      },
+      {
+        "id": 6,
+        "type": "former_name",
+        "company": "snap"
+      },
+      {
+        "id": 7,
+        "type": "brand_phrase",
+        "company": "zoom"
+      }
+    ]
+  },
+  {
+    "id": "29-12-2026",
+    "date": "29",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "employee_count",
+        "company": "helionenergy",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 2,
+        "type": "stock_ticker",
+        "company": "joby"
+      },
+      {
+        "id": 3,
+        "type": "failure_year",
+        "company": "katerra"
+      },
+      {
+        "id": 4,
+        "type": "founder_company",
+        "founder": "Ki-lok Wong"
+      },
+      {
+        "id": 5,
+        "type": "founders",
+        "company": "huggingface"
+      },
+      {
+        "id": 6,
+        "type": "country",
+        "company": "palantir"
+      },
+      {
+        "id": 7,
+        "type": "chronological",
+        "companies": [
+          "hashicorp",
+          "sierra",
+          "cloudflare",
+          "revolut"
+        ],
+        "answer": [
+          "cloudflare",
+          "hashicorp",
+          "revolut",
+          "sierra"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "30-12-2026",
+    "date": "30",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "image_identification",
+        "company": "flocksafety",
+        "image_kind": "products"
+      },
+      {
+        "id": 2,
+        "type": "relationship_match",
+        "company": "youtube",
+        "relationship_type": "historical_parent"
+      },
+      {
+        "id": 3,
+        "type": "revenue",
+        "company": "sap",
+        "year": 2025
+      },
+      {
+        "id": 4,
+        "type": "former_name",
+        "company": "blackberry"
+      },
+      {
+        "id": 5,
+        "type": "brand_phrase",
+        "company": "coinbase"
+      },
+      {
+        "id": 6,
+        "type": "employee_count",
+        "company": "coinbase",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 7,
+        "type": "stock_ticker",
+        "company": "qualcomm"
+      }
+    ]
+  },
+  {
+    "id": "31-12-2026",
+    "date": "31",
+    "month": "12",
+    "year": "2026",
+    "questions": [
+      {
+        "id": 1,
+        "type": "failure_year",
+        "company": "ftx"
+      },
+      {
+        "id": 2,
+        "type": "founder_company",
+        "founder": "Bob Young"
+      },
+      {
+        "id": 3,
+        "type": "founders",
+        "company": "blablacar"
+      },
+      {
+        "id": 4,
+        "type": "country",
+        "company": "producthunt"
+      },
+      {
+        "id": 5,
+        "type": "chronological",
+        "companies": [
+          "booking",
+          "epicgames",
+          "xiaomi",
+          "relativity"
+        ],
+        "answer": [
+          "epicgames",
+          "booking",
+          "xiaomi",
+          "relativity"
+        ]
+      },
+      {
+        "id": 6,
+        "type": "image_identification",
+        "company": "skydio",
+        "image_kind": "products"
+      },
+      {
+        "id": 7,
+        "type": "relationship_match",
+        "company": "opensea",
+        "relationship_type": "accelerator"
+      }
+    ]
+  },
+  {
+    "id": "1-1-2027",
+    "date": "1",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "revenue",
+        "company": "mercadolibre",
+        "year": 2025
+      },
+      {
+        "id": 2,
+        "type": "former_name",
+        "company": "slack"
+      },
+      {
+        "id": 3,
+        "type": "brand_phrase",
+        "company": "openai"
+      },
+      {
+        "id": 4,
+        "type": "employee_count",
+        "company": "replit",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 5,
+        "type": "stock_ticker",
+        "company": "blackberry"
+      },
+      {
+        "id": 6,
+        "type": "failure_year",
+        "company": "shyp"
+      },
+      {
+        "id": 7,
+        "type": "founder_company",
+        "founder": "Steve Huffman"
+      }
+    ]
+  },
+  {
+    "id": "2-1-2027",
+    "date": "2",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founders",
+        "company": "figma"
+      },
+      {
+        "id": 2,
+        "type": "country",
+        "company": "twilio"
+      },
+      {
+        "id": 3,
+        "type": "chronological",
+        "companies": [
+          "rivian",
+          "anduril",
+          "roblox",
+          "crowdstrike"
+        ],
+        "answer": [
+          "roblox",
+          "rivian",
+          "crowdstrike",
+          "anduril"
+        ]
+      },
+      {
+        "id": 4,
+        "type": "image_identification",
+        "company": "joby",
+        "image_kind": "products"
+      },
+      {
+        "id": 5,
+        "type": "relationship_match",
+        "company": "bird",
+        "relationship_type": "accelerator"
+      },
+      {
+        "id": 6,
+        "type": "revenue",
+        "company": "servicenow",
+        "year": 2025
+      },
+      {
+        "id": 7,
+        "type": "former_name",
+        "company": "mongodb"
+      }
+    ]
+  },
+  {
+    "id": "3-1-2027",
+    "date": "3",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "brand_phrase",
+        "company": "monzo"
+      },
+      {
+        "id": 2,
+        "type": "employee_count",
+        "company": "oracle",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 3,
+        "type": "stock_ticker",
+        "company": "palantir"
+      },
+      {
+        "id": 4,
+        "type": "failure_year",
+        "company": "homejoy"
+      },
+      {
+        "id": 5,
+        "type": "founder_company",
+        "founder": "Peter Beck"
+      },
+      {
+        "id": 6,
+        "type": "founders",
+        "company": "fitbit"
+      },
+      {
+        "id": 7,
+        "type": "country",
+        "company": "rappi"
+      }
+    ]
+  },
+  {
+    "id": "4-1-2027",
+    "date": "4",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "chronological",
+        "companies": [
+          "dropbox",
+          "netlify",
+          "shyp",
+          "a16z"
+        ],
+        "answer": [
+          "dropbox",
+          "a16z",
+          "shyp",
+          "netlify"
+        ]
+      },
+      {
+        "id": 2,
+        "type": "image_identification",
+        "company": "juul",
+        "image_kind": "products"
+      },
+      {
+        "id": 3,
+        "type": "relationship_match",
+        "company": "slack",
+        "relationship_type": "historical_parent"
+      },
+      {
+        "id": 4,
+        "type": "revenue",
+        "company": "vertiv",
+        "year": 2025
+      },
+      {
+        "id": 5,
+        "type": "former_name",
+        "company": "workday"
+      },
+      {
+        "id": 6,
+        "type": "brand_phrase",
+        "company": "google"
+      },
+      {
+        "id": 7,
+        "type": "employee_count",
+        "company": "apple",
+        "tolerance_percent": 10
+      }
+    ]
+  },
+  {
+    "id": "5-1-2027",
+    "date": "5",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "stock_ticker",
+        "company": "xiaomi"
+      },
+      {
+        "id": 2,
+        "type": "failure_year",
+        "company": "koo"
+      },
+      {
+        "id": 3,
+        "type": "founder_company",
+        "founder": "Stephen Kaufer"
+      },
+      {
+        "id": 4,
+        "type": "founders",
+        "company": "convoy"
+      },
+      {
+        "id": 5,
+        "type": "country",
+        "company": "whatnot"
+      },
+      {
+        "id": 6,
+        "type": "chronological",
+        "companies": [
+          "amplitude",
+          "mistral",
+          "sea",
+          "airbus"
+        ],
+        "answer": [
+          "airbus",
+          "sea",
+          "amplitude",
+          "mistral"
+        ]
+      },
+      {
+        "id": 7,
+        "type": "image_identification",
+        "company": "kittyhawk",
+        "image_kind": "products"
+      }
+    ]
+  },
+  {
+    "id": "6-1-2027",
+    "date": "6",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "relationship_match",
+        "company": "mistral",
+        "relationship_type": "investor"
+      },
+      {
+        "id": 2,
+        "type": "revenue",
+        "company": "coursera",
+        "year": 2025
+      },
+      {
+        "id": 3,
+        "type": "former_name",
+        "company": "twitter"
+      },
+      {
+        "id": 4,
+        "type": "brand_phrase",
+        "company": "amazon"
+      },
+      {
+        "id": 5,
+        "type": "employee_count",
+        "company": "meta",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 6,
+        "type": "stock_ticker",
+        "company": "crowdstrike"
+      },
+      {
+        "id": 7,
+        "type": "failure_year",
+        "company": "vplresearch"
+      }
+    ]
+  },
+  {
+    "id": "7-1-2027",
+    "date": "7",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founder_company",
+        "founder": "Eliot Horowitz"
+      },
+      {
+        "id": 2,
+        "type": "founders",
+        "company": "whatsapp"
+      },
+      {
+        "id": 3,
+        "type": "country",
+        "company": "atlassian"
+      },
+      {
+        "id": 4,
+        "type": "chronological",
+        "companies": [
+          "homejoy",
+          "nintendo",
+          "lovable",
+          "wisprflow"
+        ],
+        "answer": [
+          "nintendo",
+          "homejoy",
+          "wisprflow",
+          "lovable"
+        ]
+      },
+      {
+        "id": 5,
+        "type": "image_identification",
+        "company": "kivasystems",
+        "image_kind": "products"
+      },
+      {
+        "id": 6,
+        "type": "relationship_match",
+        "company": "linkedin",
+        "relationship_type": "historical_parent"
+      },
+      {
+        "id": 7,
+        "type": "revenue",
+        "company": "ibm",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "8-1-2027",
+    "date": "8",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "former_name",
+        "company": "yahoo"
+      },
+      {
+        "id": 2,
+        "type": "brand_phrase",
+        "company": "paypal"
+      },
+      {
+        "id": 3,
+        "type": "employee_count",
+        "company": "scaleai",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 4,
+        "type": "stock_ticker",
+        "company": "doordash"
+      },
+      {
+        "id": 5,
+        "type": "failure_year",
+        "company": "solyndra"
+      },
+      {
+        "id": 6,
+        "type": "founder_company",
+        "founder": "Chen Yidan"
+      },
+      {
+        "id": 7,
+        "type": "founders",
+        "company": "angelist"
+      }
+    ]
+  },
+  {
+    "id": "9-1-2027",
+    "date": "9",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "country",
+        "company": "asml"
+      },
+      {
+        "id": 2,
+        "type": "chronological",
+        "companies": [
+          "amazon",
+          "nu",
+          "shopify",
+          "elastic"
+        ],
+        "answer": [
+          "amazon",
+          "shopify",
+          "elastic",
+          "nu"
+        ]
+      },
+      {
+        "id": 3,
+        "type": "image_identification",
+        "company": "matterport",
+        "image_kind": "products"
+      },
+      {
+        "id": 4,
+        "type": "relationship_match",
+        "company": "paystack",
+        "relationship_type": "accelerator"
+      },
+      {
+        "id": 5,
+        "type": "revenue",
+        "company": "amazon",
+        "year": 2025
+      },
+      {
+        "id": 6,
+        "type": "former_name",
+        "company": "zume"
+      },
+      {
+        "id": 7,
+        "type": "brand_phrase",
+        "company": "linkedin"
+      }
+    ]
+  },
+  {
+    "id": "10-1-2027",
+    "date": "10",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "employee_count",
+        "company": "algolia",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 2,
+        "type": "stock_ticker",
+        "company": "booking"
+      },
+      {
+        "id": 3,
+        "type": "failure_year",
+        "company": "juicero"
+      },
+      {
+        "id": 4,
+        "type": "founder_company",
+        "founder": "Niklas Adalberth"
+      },
+      {
+        "id": 5,
+        "type": "founders",
+        "company": "tsmc"
+      },
+      {
+        "id": 6,
+        "type": "country",
+        "company": "allbirds"
+      },
+      {
+        "id": 7,
+        "type": "chronological",
+        "companies": [
+          "theranos",
+          "midjourney",
+          "deliveroo",
+          "opensea"
+        ],
+        "answer": [
+          "theranos",
+          "deliveroo",
+          "opensea",
+          "midjourney"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "11-1-2027",
+    "date": "11",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "image_identification",
+        "company": "nestlabs",
+        "image_kind": "products"
+      },
+      {
+        "id": 2,
+        "type": "relationship_match",
+        "company": "moovit",
+        "relationship_type": "historical_acquisition"
+      },
+      {
+        "id": 3,
+        "type": "revenue",
+        "company": "asteralabs",
+        "year": 2025
+      },
+      {
+        "id": 4,
+        "type": "former_name",
+        "company": "yelp"
+      },
+      {
+        "id": 5,
+        "type": "brand_phrase",
+        "company": "stripe"
+      },
+      {
+        "id": 6,
+        "type": "employee_count",
+        "company": "kalshi",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 7,
+        "type": "stock_ticker",
+        "company": "alibaba"
+      }
+    ]
+  },
+  {
+    "id": "12-1-2027",
+    "date": "12",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "failure_year",
+        "company": "theranos"
+      },
+      {
+        "id": 2,
+        "type": "founder_company",
+        "founder": "Tom Preston-Werner"
+      },
+      {
+        "id": 3,
+        "type": "founders",
+        "company": "a16z"
+      },
+      {
+        "id": 4,
+        "type": "country",
+        "company": "backmarket"
+      },
+      {
+        "id": 5,
+        "type": "chronological",
+        "companies": [
+          "runway",
+          "razorpay",
+          "grab",
+          "alphabet"
+        ],
+        "answer": [
+          "grab",
+          "razorpay",
+          "alphabet",
+          "runway"
+        ]
+      },
+      {
+        "id": 6,
+        "type": "image_identification",
+        "company": "nokiadevicesandservices",
+        "image_kind": "products"
+      },
+      {
+        "id": 7,
+        "type": "relationship_match",
+        "company": "ring",
+        "relationship_type": "historical_acquisition"
+      }
+    ]
+  },
+  {
+    "id": "13-1-2027",
+    "date": "13",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "revenue",
+        "company": "square",
+        "year": 2025
+      },
+      {
+        "id": 2,
+        "type": "former_name",
+        "company": "dell"
+      },
+      {
+        "id": 3,
+        "type": "brand_phrase",
+        "company": "perplexity"
+      },
+      {
+        "id": 4,
+        "type": "employee_count",
+        "company": "fivetran",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 5,
+        "type": "stock_ticker",
+        "company": "uber"
+      },
+      {
+        "id": 6,
+        "type": "failure_year",
+        "company": "reactionengines"
+      },
+      {
+        "id": 7,
+        "type": "founder_company",
+        "founder": "Steve Wozniak"
+      }
+    ]
+  },
+  {
+    "id": "14-1-2027",
+    "date": "14",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founders",
+        "company": "softbank"
+      },
+      {
+        "id": 2,
+        "type": "country",
+        "company": "postman"
+      },
+      {
+        "id": 3,
+        "type": "chronological",
+        "companies": [
+          "yahoo",
+          "warnerbros",
+          "zipline",
+          "ftx"
+        ],
+        "answer": [
+          "warnerbros",
+          "yahoo",
+          "zipline",
+          "ftx"
+        ]
+      },
+      {
+        "id": 4,
+        "type": "image_identification",
+        "company": "onsemi",
+        "image_kind": "products"
+      },
+      {
+        "id": 5,
+        "type": "relationship_match",
+        "company": "sendgrid",
+        "relationship_type": "historical_parent"
+      },
+      {
+        "id": 6,
+        "type": "revenue",
+        "company": "synopsys",
+        "year": 2025
+      },
+      {
+        "id": 7,
+        "type": "former_name",
+        "company": "docker"
+      }
+    ]
+  },
+  {
+    "id": "15-1-2027",
+    "date": "15",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "brand_phrase",
+        "company": "revolut"
+      },
+      {
+        "id": 2,
+        "type": "employee_count",
+        "company": "netflix",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 3,
+        "type": "stock_ticker",
+        "company": "coursera"
+      },
+      {
+        "id": 4,
+        "type": "failure_year",
+        "company": "jawbone"
+      },
+      {
+        "id": 5,
+        "type": "founder_company",
+        "founder": "Biz Stone"
+      },
+      {
+        "id": 6,
+        "type": "founders",
+        "company": "mixpanel"
+      },
+      {
+        "id": 7,
+        "type": "country",
+        "company": "deepseek"
+      }
+    ]
+  },
+  {
+    "id": "16-1-2027",
+    "date": "16",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "chronological",
+        "companies": [
+          "cerebras",
+          "expedia",
+          "square",
+          "replit"
+        ],
+        "answer": [
+          "expedia",
+          "square",
+          "cerebras",
+          "replit"
+        ]
+      },
+      {
+        "id": 2,
+        "type": "image_identification",
+        "company": "oura",
+        "image_kind": "products"
+      },
+      {
+        "id": 3,
+        "type": "relationship_match",
+        "company": "tableau",
+        "relationship_type": "historical_acquisition"
+      },
+      {
+        "id": 4,
+        "type": "revenue",
+        "company": "coreweave",
+        "year": 2025
+      },
+      {
+        "id": 5,
+        "type": "former_name",
+        "company": "basecamp"
+      },
+      {
+        "id": 6,
+        "type": "brand_phrase",
+        "company": "uber"
+      },
+      {
+        "id": 7,
+        "type": "employee_count",
+        "company": "flocksafety",
+        "tolerance_percent": 10
+      }
+    ]
+  },
+  {
+    "id": "17-1-2027",
+    "date": "17",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "stock_ticker",
+        "company": "airbus"
+      },
+      {
+        "id": 2,
+        "type": "failure_year",
+        "company": "betterplace"
+      },
+      {
+        "id": 3,
+        "type": "founder_company",
+        "founder": "Robert Morris"
+      },
+      {
+        "id": 4,
+        "type": "founders",
+        "company": "servicenow"
+      },
+      {
+        "id": 5,
+        "type": "country",
+        "company": "sendgrid"
+      },
+      {
+        "id": 6,
+        "type": "chronological",
+        "companies": [
+          "freshworks",
+          "linkedin",
+          "polymarket",
+          "paramount"
+        ],
+        "answer": [
+          "paramount",
+          "linkedin",
+          "freshworks",
+          "polymarket"
+        ]
+      },
+      {
+        "id": 7,
+        "type": "image_identification",
+        "company": "petscom",
+        "image_kind": "products"
+      }
+    ]
+  },
+  {
+    "id": "18-1-2027",
+    "date": "18",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "relationship_match",
+        "company": "opensea",
+        "relationship_type": "investor"
+      },
+      {
+        "id": 2,
+        "type": "revenue",
+        "company": "reddit",
+        "year": 2025
+      },
+      {
+        "id": 3,
+        "type": "former_name",
+        "company": "square"
+      },
+      {
+        "id": 4,
+        "type": "brand_phrase",
+        "company": "salesforce"
+      },
+      {
+        "id": 5,
+        "type": "employee_count",
+        "company": "geckorobotics",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 6,
+        "type": "stock_ticker",
+        "company": "tsmc"
+      },
+      {
+        "id": 7,
+        "type": "failure_year",
+        "company": "digicash"
+      }
+    ]
+  },
+  {
+    "id": "19-1-2027",
+    "date": "19",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founder_company",
+        "founder": "Mira Murati"
+      },
+      {
+        "id": 2,
+        "type": "founders",
+        "company": "planetlabs"
+      },
+      {
+        "id": 3,
+        "type": "country",
+        "company": "waymo"
+      },
+      {
+        "id": 4,
+        "type": "chronological",
+        "companies": [
+          "asana",
+          "heroku",
+          "lyft",
+          "adobe"
+        ],
+        "answer": [
+          "adobe",
+          "heroku",
+          "asana",
+          "lyft"
+        ]
+      },
+      {
+        "id": 5,
+        "type": "image_identification",
+        "company": "postmates",
+        "image_kind": "products"
+      },
+      {
+        "id": 6,
+        "type": "relationship_match",
+        "company": "coreos",
+        "relationship_type": "historical_acquisition"
+      },
+      {
+        "id": 7,
+        "type": "revenue",
+        "company": "microsoft",
+        "year": 2025
+      }
+    ]
+  },
+  {
+    "id": "20-1-2027",
+    "date": "20",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "former_name",
+        "company": "doordash"
+      },
+      {
+        "id": 2,
+        "type": "brand_phrase",
+        "company": "dropbox"
+      },
+      {
+        "id": 3,
+        "type": "employee_count",
+        "company": "rippling",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 4,
+        "type": "stock_ticker",
+        "company": "figma"
+      },
+      {
+        "id": 5,
+        "type": "failure_year",
+        "company": "anki"
+      },
+      {
+        "id": 6,
+        "type": "founder_company",
+        "founder": "Brian Schimpf"
+      },
+      {
+        "id": 7,
+        "type": "founders",
+        "company": "canva"
+      }
+    ]
+  },
+  {
+    "id": "21-1-2027",
+    "date": "21",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "country",
+        "company": "rivian"
+      },
+      {
+        "id": 2,
+        "type": "chronological",
+        "companies": [
+          "coursera",
+          "kraken",
+          "katerra",
+          "theboringcompany"
+        ],
+        "answer": [
+          "kraken",
+          "coursera",
+          "katerra",
+          "theboringcompany"
+        ]
+      },
+      {
+        "id": 3,
+        "type": "image_identification",
+        "company": "raspberrypi",
+        "image_kind": "products"
+      },
+      {
+        "id": 4,
+        "type": "relationship_match",
+        "company": "instacart",
+        "relationship_type": "accelerator"
+      },
+      {
+        "id": 5,
+        "type": "revenue",
+        "company": "netflix",
+        "year": 2025
+      },
+      {
+        "id": 6,
+        "type": "former_name",
+        "company": "meta"
+      },
+      {
+        "id": 7,
+        "type": "brand_phrase",
+        "company": "spotify"
+      }
+    ]
+  },
+  {
+    "id": "22-1-2027",
+    "date": "22",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "employee_count",
+        "company": "dell",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 2,
+        "type": "stock_ticker",
+        "company": "reddit"
+      },
+      {
+        "id": 3,
+        "type": "failure_year",
+        "company": "appharvest"
+      },
+      {
+        "id": 4,
+        "type": "founder_company",
+        "founder": "Greg Orlowski"
+      },
+      {
+        "id": 5,
+        "type": "founders",
+        "company": "sentinelone"
+      },
+      {
+        "id": 6,
+        "type": "country",
+        "company": "scaleai"
+      },
+      {
+        "id": 7,
+        "type": "chronological",
+        "companies": [
+          "checkout",
+          "whatsapp",
+          "sentinelone",
+          "zume"
+        ],
+        "answer": [
+          "whatsapp",
+          "checkout",
+          "sentinelone",
+          "zume"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "23-1-2027",
+    "date": "23",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "image_identification",
+        "company": "reactionengines",
+        "image_kind": "products"
+      },
+      {
+        "id": 2,
+        "type": "relationship_match",
+        "company": "cruise",
+        "relationship_type": "accelerator"
+      },
+      {
+        "id": 3,
+        "type": "revenue",
+        "company": "applovin",
+        "year": 2025
+      },
+      {
+        "id": 4,
+        "type": "former_name",
+        "company": "parallels"
+      },
+      {
+        "id": 5,
+        "type": "brand_phrase",
+        "company": "intel"
+      },
+      {
+        "id": 6,
+        "type": "employee_count",
+        "company": "amplitude",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 7,
+        "type": "stock_ticker",
+        "company": "amd"
+      }
+    ]
+  },
+  {
+    "id": "24-1-2027",
+    "date": "24",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "failure_year",
+        "company": "friendster"
+      },
+      {
+        "id": 2,
+        "type": "founder_company",
+        "founder": "Jun Rao"
+      },
+      {
+        "id": 3,
+        "type": "founders",
+        "company": "wisprflow"
+      },
+      {
+        "id": 4,
+        "type": "country",
+        "company": "microsoft"
+      },
+      {
+        "id": 5,
+        "type": "chronological",
+        "companies": [
+          "amd",
+          "slack",
+          "wework",
+          "lilium"
+        ],
+        "answer": [
+          "amd",
+          "slack",
+          "wework",
+          "lilium"
+        ]
+      },
+      {
+        "id": 6,
+        "type": "image_identification",
+        "company": "shein",
+        "image_kind": "products"
+      },
+      {
+        "id": 7,
+        "type": "relationship_match",
+        "company": "front",
+        "relationship_type": "accelerator"
+      }
+    ]
+  },
+  {
+    "id": "25-1-2027",
+    "date": "25",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "revenue",
+        "company": "hpe",
+        "year": 2025
+      },
+      {
+        "id": 2,
+        "type": "former_name",
+        "company": "instagram"
+      },
+      {
+        "id": 3,
+        "type": "brand_phrase",
+        "company": "huggingface"
+      },
+      {
+        "id": 4,
+        "type": "employee_count",
+        "company": "nvidia",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 5,
+        "type": "stock_ticker",
+        "company": "grab"
+      },
+      {
+        "id": 6,
+        "type": "failure_year",
+        "company": "transatomicpower"
+      },
+      {
+        "id": 7,
+        "type": "founder_company",
+        "founder": "Liang Wenfeng"
+      }
+    ]
+  },
+  {
+    "id": "26-1-2027",
+    "date": "26",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founders",
+        "company": "sony"
+      },
+      {
+        "id": 2,
+        "type": "country",
+        "company": "netlify"
+      },
+      {
+        "id": 3,
+        "type": "chronological",
+        "companies": [
+          "intel",
+          "mongodb",
+          "23andme",
+          "mojang"
+        ],
+        "answer": [
+          "intel",
+          "23andme",
+          "mongodb",
+          "mojang"
+        ]
+      },
+      {
+        "id": 4,
+        "type": "image_identification",
+        "company": "siriinc",
+        "image_kind": "products"
+      },
+      {
+        "id": 5,
+        "type": "relationship_match",
+        "company": "rippling",
+        "relationship_type": "accelerator"
+      },
+      {
+        "id": 6,
+        "type": "revenue",
+        "company": "f5",
+        "year": 2025
+      },
+      {
+        "id": 7,
+        "type": "former_name",
+        "company": "ebay"
+      }
+    ]
+  },
+  {
+    "id": "27-1-2027",
+    "date": "27",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "brand_phrase",
+        "company": "atlassian"
+      },
+      {
+        "id": 2,
+        "type": "employee_count",
+        "company": "doordash",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 3,
+        "type": "stock_ticker",
+        "company": "nintendo"
+      },
+      {
+        "id": 4,
+        "type": "failure_year",
+        "company": "petscom"
+      },
+      {
+        "id": 5,
+        "type": "founder_company",
+        "founder": "Kyle Vogt"
+      },
+      {
+        "id": 6,
+        "type": "founders",
+        "company": "freshworks"
+      },
+      {
+        "id": 7,
+        "type": "country",
+        "company": "shopify"
+      }
+    ]
+  },
+  {
+    "id": "28-1-2027",
+    "date": "28",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "chronological",
+        "companies": [
+          "carta",
+          "doordash",
+          "blackberry",
+          "neuralink"
+        ],
+        "answer": [
+          "blackberry",
+          "carta",
+          "doordash",
+          "neuralink"
+        ]
+      },
+      {
+        "id": 2,
+        "type": "image_identification",
+        "company": "stokespace",
+        "image_kind": "products"
+      },
+      {
+        "id": 3,
+        "type": "relationship_match",
+        "company": "sierra",
+        "relationship_type": "investor"
+      },
+      {
+        "id": 4,
+        "type": "revenue",
+        "company": "asml",
+        "year": 2025
+      },
+      {
+        "id": 5,
+        "type": "former_name",
+        "company": "quibi"
+      },
+      {
+        "id": 6,
+        "type": "brand_phrase",
+        "company": "wework"
+      },
+      {
+        "id": 7,
+        "type": "employee_count",
+        "company": "supabase",
+        "tolerance_percent": 10
+      }
+    ]
+  },
+  {
+    "id": "29-1-2027",
+    "date": "29",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "stock_ticker",
+        "company": "expedia"
+      },
+      {
+        "id": 2,
+        "type": "failure_year",
+        "company": "quibi"
+      },
+      {
+        "id": 3,
+        "type": "founder_company",
+        "founder": "Alex Bouaziz"
+      },
+      {
+        "id": 4,
+        "type": "founders",
+        "company": "deel"
+      },
+      {
+        "id": 5,
+        "type": "country",
+        "company": "wework"
+      },
+      {
+        "id": 6,
+        "type": "chronological",
+        "companies": [
+          "notion",
+          "deepseek",
+          "blablacar",
+          "clubhouse"
+        ],
+        "answer": [
+          "blablacar",
+          "notion",
+          "clubhouse",
+          "deepseek"
+        ]
+      },
+      {
+        "id": 7,
+        "type": "image_identification",
+        "company": "tevva",
+        "image_kind": "products"
+      }
+    ]
+  },
+  {
+    "id": "30-1-2027",
+    "date": "30",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "relationship_match",
+        "company": "geckorobotics",
+        "relationship_type": "accelerator"
+      },
+      {
+        "id": 2,
+        "type": "revenue",
+        "company": "robinhood",
+        "year": 2025
+      },
+      {
+        "id": 3,
+        "type": "former_name",
+        "company": "ring"
+      },
+      {
+        "id": 4,
+        "type": "brand_phrase",
+        "company": "duolingo"
+      },
+      {
+        "id": 5,
+        "type": "employee_count",
+        "company": "checkr",
+        "tolerance_percent": 10
+      },
+      {
+        "id": 6,
+        "type": "stock_ticker",
+        "company": "apple"
+      },
+      {
+        "id": 7,
+        "type": "failure_year",
+        "company": "beepi"
+      }
+    ]
+  },
+  {
+    "id": "31-1-2027",
+    "date": "31",
+    "month": "1",
+    "year": "2027",
+    "questions": [
+      {
+        "id": 1,
+        "type": "founder_company",
+        "founder": "Brian Armstrong"
+      },
+      {
+        "id": 2,
+        "type": "founders",
+        "company": "revolut"
+      },
+      {
+        "id": 3,
+        "type": "country",
+        "company": "figureai"
+      },
+      {
+        "id": 4,
+        "type": "chronological",
+        "companies": [
+          "ibm",
+          "duolingo",
+          "instagram",
+          "salesforce"
+        ],
+        "answer": [
+          "ibm",
+          "salesforce",
+          "instagram",
+          "duolingo"
+        ]
+      },
+      {
+        "id": 5,
+        "type": "image_identification",
+        "company": "zipline",
+        "image_kind": "products"
+      },
+      {
+        "id": 6,
+        "type": "relationship_match",
+        "company": "kalshi",
+        "relationship_type": "investor"
+      },
+      {
+        "id": 7,
+        "type": "revenue",
+        "company": "figma",
+        "year": 2025
+      }
     ]
   }
 ]

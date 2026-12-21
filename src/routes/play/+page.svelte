@@ -9,6 +9,23 @@
     import images from "../../lib/data/images.json"
     import relationships from "../../lib/data/relationships.json"
     import countryRegions from "../../lib/data/un_m49_country_regions.json"
+type DailyQuestion =
+    | { id: number; type: "valuation"; companies: string[]; answer: string }
+    | { id: number; type: "revenue"; company: string; year: number }
+    | { id: number; type: "founders"; company: string }
+    | { id: number; type: "vc_company" }
+    | { id: number; type: "country"; company: string }
+    | { id: number; type: "chronological"; companies: string[]; answer: string[] }
+    | { id: number; type: "conglomerate"; conglomerates: string[]; companies: string[] }
+    | { id: number; type: "ipo_year"; company: string; answer: number }
+    | { id: number; type: "employee_count"; company: string; tolerance_percent?: number }
+    | { id: number; type: "stock_ticker"; company: string }
+    | { id: number; type: "founder_company"; founder: string }
+    | { id: number; type: "failure_year"; company: string }
+    | { id: number; type: "image_identification"; company: string; image_kind: "products" }
+    | { id: number; type: "relationship_match"; company: string; relationship_type: string }
+    | { id: number; type: "former_name"; company: string }
+    | { id: number; type: "brand_phrase"; company: string }
 let x = $state(-100)
 let y = $state(-100)
 let isHovering = $state(false)
@@ -21,13 +38,33 @@ let isQuizComplete = $state(false)
 let selected = $state('');
 let alreadySelected = $state(false)
 
-const questions = daily[0].questions
-const maxPossibleScore = questions.reduce(
+function getQuizDate(quiz: (typeof daily)[number]){
+    return new Date(Number(quiz.year), Number(quiz.month) - 1, Number(quiz.date))
+}
+const availableQuizzes = [...daily].sort(
+    (left, right) => getQuizDate(left).getTime() - getQuizDate(right).getTime()
+)
+const today = new Date()
+const todayQuiz = availableQuizzes.find((quiz) =>
+    Number(quiz.date) === today.getDate()
+    && Number(quiz.month) === today.getMonth() + 1
+    && Number(quiz.year) === today.getFullYear()
+)
+const initialQuiz = todayQuiz ?? availableQuizzes[0]
+let selectedQuizId = $state(todayQuiz?.id ?? "")
+let selectedQuiz = $derived(
+    availableQuizzes.find((quiz) => quiz.id === selectedQuizId) ?? initialQuiz
+)
+let questions = $derived(selectedQuiz.questions as DailyQuestion[])
+let maxPossibleScore = $derived(questions.reduce(
     (total, question) => total + (question.type === "vc_company" ? 3 : 1),
     0
+))
+let selectedQuizIndex = $derived(
+    availableQuizzes.findIndex((quiz) => quiz.id === selectedQuizId)
 )
 let q = $derived(questions[currentIndex])
-let a = $derived(questions[currentIndex].answer)
+let a = $derived(q.type === "valuation" ? q.answer : undefined)
 let answerState = $state(false)
 let revenueAnswerCorrect = $state(false)
 let founderAnswerCorrect = $state(false)
@@ -60,6 +97,72 @@ let dataGuessInput: HTMLInputElement | null = $state(null)
 
 function recordQuestionResult(correct: boolean){
     questionResults[currentIndex] = correct
+}
+
+function selectQuiz(quizId: string){
+    const quiz = availableQuizzes.find((candidate) => candidate.id === quizId)
+    if (!quiz || quiz.id === selectedQuizId || isCheckingVcAnswer){
+        return
+    }
+
+    selectedQuizId = quiz.id
+    currentIndex = 0
+    score = 0
+    questionResults = {}
+    isQuizComplete = false
+    selected = ''
+    alreadySelected = false
+    answerState = false
+    revenueAnswerCorrect = false
+    founderAnswerCorrect = false
+    vcAnswerCorrect = false
+    countryAnswerCorrect = false
+    ipoYearAnswerCorrect = false
+    employeeCountAnswerCorrect = false
+    chronologicalAnswerCorrect = false
+    conglomerateAnswerCorrect = false
+    dataGuessAnswerCorrect = false
+    chronologicalOrder = []
+    conglomerateAssignments = {}
+    draggedConglomerateCompanyId = null
+    hoveredConglomerateId = null
+    whiteLogoCompanyIds = []
+    draggedCompanyId = null
+    isDraggingCompany = false
+    draggedCompanyHeight = 0
+    dragStartOrder = null
+    vcResult = null
+    vcError = ''
+    isCheckingVcAnswer = false
+
+    for (const input of [
+        revenueInput,
+        founderInput,
+        vcInput,
+        countryInput,
+        ipoYearInput,
+        employeeCountInput,
+        dataGuessInput
+    ]){
+        if (input){
+            input.value = ""
+        }
+    }
+
+    void (async () => {
+        await tick()
+        if (q.type === "chronological"){
+            chronologicalOrder = [...q.companies]
+        }
+        await focusQuestionInput()
+    })()
+}
+
+function selectAdjacentQuiz(offset: number){
+    const quiz = availableQuizzes[selectedQuizIndex + offset]
+    if (quiz){
+        selectQuiz(quiz.id)
+    }
 }
 
 type VcCompanyResult = {
@@ -159,9 +262,11 @@ const countryAliases: Record<string, string[]> = {
 }
 
 let companyValuations = $derived(
-    q?.companies
-        ?.map((company) => valuations.find((info) => info.id === company))
-        ?.filter((info) => info !== undefined)
+    q?.type === "valuation"
+        ? q.companies
+            .map((company) => valuations.find((info) => info.id === company))
+            .filter((info) => info !== undefined)
+        : undefined
 )
 const companyImages = new Map(Object.entries(images))
 let dataGuessQuestion = $derived(getDataGuessQuestion())
@@ -419,6 +524,7 @@ function getDataGuessQuestion(question: (typeof questions)[number] = q): DataGue
         }
 
         const firstListing = listings[0]
+        const contextImage = getCompanyImage(company.id)
         const acceptedAnswers = listings
             .map((listing) => listing.ticker)
             .filter((ticker): ticker is string => typeof ticker === "string")
@@ -434,8 +540,8 @@ function getDataGuessQuestion(question: (typeof questions)[number] = q): DataGue
             sources: listings.flatMap((listing) =>
                 addSource(listing.source_url, `${company.name} listing`)
             ),
-            context_image: getNonLogoCompanyImage(company.id),
-            compact_image: true
+            context_image: contextImage,
+            compact_image: contextImage?.kind === "logo"
         }
     }
 
@@ -475,15 +581,15 @@ function getDataGuessQuestion(question: (typeof questions)[number] = q): DataGue
             accepted_answers: [String(failure.year)],
             answer_text: `${company.name} ceased operations in ${failure.year}; ${failure.event.toLocaleLowerCase()}.`,
             sources: addSource(failure.source_url, `${company.name} shutdown history`),
-            context_image: getNonLogoCompanyImage(company.id)
+            context_image: getCompanyImage(company.id)
         }
     }
 
     if (question.type === "image_identification"
         && typeof question.company === "string"
-        && (question.image_kind === "logo" || question.image_kind === "products" || question.image_kind === "headquarters" || question.image_kind === "founders")){
+        && question.image_kind === "products"){
         const company = companies.find((candidate) => candidate.id === question.company)
-        const image = getNonLogoCompanyImage(question.company, question.image_kind)
+        const image = getCompanyImage(question.company, "products")
         if (!company || !image){
             return undefined
         }
@@ -595,7 +701,9 @@ function getQuestionReviewPrompt(question: (typeof questions)[number], index: nu
             ?? `Question ${index + 1}: ${question.type.replace(/_/g, " ")}`
     }
 
-    const companyName = getCompanyDisplayName(question.company)
+    const companyName = "company" in question
+        ? getCompanyDisplayName(question.company)
+        : ""
     if (question.type === "valuation"){
         return "Which company had the greater valuation in 2026?"
     }
@@ -1311,7 +1419,13 @@ function handleChronologyDragOver(event: DragEvent, targetCompanyId: string){
     let isAfterTarget = false
     if (targetElement instanceof HTMLElement){
         const targetRect = targetElement.getBoundingClientRect()
-        isAfterTarget = event.clientY >= targetRect.top + targetRect.height / 2
+        const listElement = targetElement.closest<HTMLElement>(".chronological-list")
+        const columnCount = listElement
+            ? getComputedStyle(listElement).gridTemplateColumns.trim().split(/\s+/).length
+            : 1
+        isAfterTarget = columnCount > 1
+            ? event.clientX >= targetRect.left + targetRect.width / 2
+            : event.clientY >= targetRect.top + targetRect.height / 2
     }
     const destination = targetPosition + (isAfterTarget ? 1 : 0)
     if (chronologicalOrder.indexOf(draggedCompanyId) === destination){
@@ -1531,21 +1645,19 @@ function getWordedDate(date:Date): string {
 
     }
 function getOrdinalEnding(day:number): string {
-        const dayString : string = String(day)
-        if ((dayString == '11') || (dayString == '12') || (dayString == '13')){
-            return 'th'
+        if (day % 100 >= 11 && day % 100 <= 13){
+            return "th"
         }
-        else if ((dayString).at(-1) == '1'){
-            return 'st'
-        }
-        else if ((dayString).at(-1) == '2'){
-            return 'nd'
-        }
-        else if ((dayString).at(-1) == '3'){
-            return 'rd'
-        }
-        else{
-            return 'nd'
+
+        switch (day % 10){
+            case 1:
+                return "st"
+            case 2:
+                return "nd"
+            case 3:
+                return "rd"
+            default:
+                return "th"
         }
     }
 </script>
@@ -1567,7 +1679,39 @@ function getOrdinalEnding(day:number): string {
 <div class="custom-cursor" class:is-hovering={isHovering} class:is-selecting={isSelecting} class:is-dragging={isDraggingCompany} style="left:{x}px; top:{y}px"></div>
 
         <section class="page" class:is-dragging={isDraggingCompany}>
-        <DateComponent />
+        <DateComponent date={selectedQuizId ? getQuizDate(selectedQuiz) : today} />
+        {#if import.meta.env.DEV}
+            <div class="quiz-day-tools" aria-label="Quiz day preview controls">
+                <span>Preview day</span>
+                <button
+                    onclick={() => selectAdjacentQuiz(-1)}
+                    disabled={selectedQuizIndex <= 0 || isCheckingVcAnswer}
+                    aria-label="Previous quiz day"
+                >Previous</button>
+                <select
+                    aria-label="Preview quiz day"
+                    value={selectedQuizId}
+                    onchange={(event) => selectQuiz(event.currentTarget.value)}
+                    disabled={isCheckingVcAnswer}
+                >
+                    {#if !selectedQuizId}
+                        <option value="">No quiz scheduled today</option>
+                    {/if}
+                    {#each availableQuizzes as quiz}
+                        {@const quizDate = getQuizDate(quiz)}
+                        <option value={quiz.id}>{getWordedDate(quizDate)}</option>
+                    {/each}
+                </select>
+                <button
+                    onclick={() => selectAdjacentQuiz(1)}
+                    disabled={selectedQuizIndex >= availableQuizzes.length - 1 || isCheckingVcAnswer}
+                    aria-label="Next quiz day"
+                >Next</button>
+            </div>
+        {/if}
+        {#if !selectedQuizId}
+            <p class="quiz-unavailable">No challenge is scheduled for {getWordedDate(today)}.</p>
+        {:else}
         <div class="question-header">
             <div class="quiz-progress" role="group" aria-label="Quiz progress">
                 <ol class="quiz-progress-segments" aria-label="Question results">
@@ -1595,7 +1739,9 @@ function getOrdinalEnding(day:number): string {
                                             ></span>
                                     {/each}
                             </div>
-                            <h1 id="quiz-complete-title">Today's challenge complete!</h1>
+                            <h1 id="quiz-complete-title">
+                                {selectedQuizId === todayQuiz?.id ? "Today's challenge complete!" : "Challenge preview complete!"}
+                            </h1>
                             <p class="quiz-final-score">
                                     <strong>{score}</strong>
                                     <span>/ {maxPossibleScore}</span>
@@ -2020,6 +2166,7 @@ function getOrdinalEnding(day:number): string {
 
             </section>
             {/if}
+        {/if}
 
         </section>
 
@@ -2028,6 +2175,29 @@ function getOrdinalEnding(day:number): string {
 .page{
     overflow-x: hidden;
     overflow-y: auto;
+}
+.quiz-day-tools{
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin: 4px 0 8px;
+    width: 100%;
+}
+.quiz-day-tools span{
+    color: #5d6470;
+    font-size: 0.75rem;
+}
+.quiz-day-tools select{
+    font: inherit;
+    max-width: min(100%, 18rem);
+    padding: 5px 8px;
+}
+.quiz-unavailable{
+    color: #5d6470;
+    margin: 24px auto;
+    text-align: center;
 }
 .page input{
     box-shadow: none;
@@ -2516,7 +2686,7 @@ function getOrdinalEnding(day:number): string {
     box-sizing: border-box;
     color: #20242c;
     height: 100%;
-    padding: clamp(12px, 2vw, 20px) clamp(12px, 2vw, 20px) 0;
+    padding: clamp(12px, 2vw, 20px);
     position: relative;
     transition: border-color 180ms ease, transform 180ms ease;
 }
@@ -2588,7 +2758,7 @@ function getOrdinalEnding(day:number): string {
     user-select: none;
 }
 .chronological-image:not(.is-logo) img{
-    border-radius: 50%;
+    border-radius: 8px;
 }
 .chronological-image.is-logo img{
     border-radius: 0;
@@ -2716,28 +2886,30 @@ function getOrdinalEnding(day:number): string {
     .chronological-list{
         align-items: start;
         flex: 0 0 auto;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: auto;
         height: auto;
+        margin-inline: auto;
         max-height: none;
+        max-width: 900px;
     }
     .chronological-entry{
         align-self: start;
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 1.3 / 1;
     }
     .chronological-card-main,
     .chronological-card-main.has-image{
         align-content: start;
         align-items: center;
         display: grid;
-        gap: 4px 12px;
-        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 8px;
+        grid-template-columns: 30px minmax(0, 1fr);
         grid-template-rows: auto minmax(0, 1fr);
-        padding: clamp(8px, 1vw, 12px);
+        padding: 8px;
     }
     .chronological-item{
-        aspect-ratio: 1 / 1;
-        border-radius: 12px;
+        aspect-ratio: 1.3 / 1;
+        border-radius: 14px;
         height: auto;
     }
     .chronological-position{
@@ -2756,8 +2928,8 @@ function getOrdinalEnding(day:number): string {
     }
     .chronological-image,
     .chronological-image img{
-        height: clamp(54px, 6vw, 76px);
-        width: clamp(54px, 6vw, 76px);
+        height: clamp(80px, 9vw, 112px);
+        width: clamp(80px, 9vw, 112px);
     }
     .chronological-image{
         grid-column: 1 / -1;
@@ -2765,12 +2937,13 @@ function getOrdinalEnding(day:number): string {
         justify-self: center;
     }
     .chronological-image.is-logo img{
-        max-height: 68px;
-        max-width: 72px;
+        max-height: 96px;
+        max-width: 100px;
     }
     .chronological-card h2{
-        font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+        font-size: clamp(1.15rem, 2.2vw, 1.7rem);
         overflow-wrap: anywhere;
+        white-space: nowrap;
     }
     .chronological-card .chronology-year{
         gap: 8px;
