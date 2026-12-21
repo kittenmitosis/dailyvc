@@ -2,8 +2,8 @@ import type { RequestHandler } from './$types'
 
 type OfficialVcMatch = {
 	valid: true
-	investor: 'Y Combinator' | 'Andreessen Horowitz'
-	source: 'yc' | 'a16z'
+	investor: 'Y Combinator'
+	source: 'yc'
 	reason: string
 }
 
@@ -17,21 +17,37 @@ type OfficialVcNoMatch = {
 
 function normalizeCompany(value: string): string {
 	return value
+		.normalize('NFKD')
 		.trim()
 		.toLocaleLowerCase()
 		.replace(/^https?:\/\//, '')
 		.replace(/^www\./, '')
 		.replace(/\/$/, '')
+		.replace(/[\u0300-\u036f]/g, '')
+		.replace(/\b(?:incorporated|inc|corporation|corp|limited|ltd|llc|plc|company|co)\b/g, '')
 		.replace(/[^a-z0-9]+/g, '')
 }
 
 function getCandidateSlugs(company: string): string[] {
 	const cleaned = company.trim().toLocaleLowerCase()
+	const ycProfileSlug = cleaned.match(/^(?:https?:\/\/)?(?:www\.)?ycombinator\.com\/companies\/([^/?#]+)/)?.[1]
+	if (ycProfileSlug) {
+		return [ycProfileSlug]
+	}
+
 	const domain = cleaned.match(/^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:\/.*)?$/)?.[1]
 	const name = domain ? domain.split('.')[0] : cleaned
-	const slug = name.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+	const variants = [
+		name,
+		name.replace(/\b(?:incorporated|inc|corporation|corp|limited|ltd|llc|plc|company|co)\b/g, ' '),
+		name.replace(/^the\s+/, '')
+	]
+	const slugs = variants.flatMap((variant) => [
+		variant.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+		normalizeCompany(variant)
+	])
 
-	return slug ? [slug] : []
+	return [...new Set(slugs.filter(Boolean))]
 }
 
 function getYcPageCompanyName(html: string): string | null {
@@ -52,7 +68,8 @@ function getYcPageCompanyName(html: string): string | null {
 async function fetchYcMatch(company: string): Promise<OfficialVcMatch | null> {
 	for (const slug of getCandidateSlugs(company)) {
 		const response = await fetch(`https://www.ycombinator.com/companies/${slug}`, {
-			headers: { 'User-Agent': 'dailyvc/1.0' },
+			cache: 'no-store',
+			headers: { 'User-Agent': 'dailyvc/1.0', 'Cache-Control': 'no-cache' },
 			redirect: 'follow'
 		})
 		if (!response.ok) {
@@ -61,10 +78,11 @@ async function fetchYcMatch(company: string): Promise<OfficialVcMatch | null> {
 
 		const resolvedSlug = new URL(response.url).pathname.match(/^\/companies\/([^/]+)\/?$/)?.[1]
 		const pageCompanyName = getYcPageCompanyName(await response.text())
+		const normalizedPageTitle = pageCompanyName ? normalizeCompany(pageCompanyName) : ""
 		if (resolvedSlug
 			&& normalizeCompany(resolvedSlug) === normalizeCompany(slug)
-			&& pageCompanyName
-			&& normalizeCompany(pageCompanyName) === normalizeCompany(slug)) {
+			&& normalizedPageTitle
+			&& !["ycombinator", "yc", "notfound", "pagenotfound", "404", "companies"].includes(normalizedPageTitle)) {
 			return {
 				valid: true,
 				investor: 'Y Combinator',
@@ -87,63 +105,6 @@ function decodeHtmlEntities(value: string): string {
 		.replace(/&#x27;/gi, "'")
 }
 
-async function fetchA16zMatch(company: string): Promise<OfficialVcMatch | null> {
-	const response = await fetch('https://a16z.com/portfolio/', {
-		headers: { 'User-Agent': 'dailyvc/1.0' },
-		redirect: 'follow'
-	})
-	if (!response.ok) {
-		throw new Error(`a16z portfolio returned ${response.status}`)
-	}
-
-	const html = await response.text()
-	const normalizedInputs = new Set([
-		normalizeCompany(company),
-		...getCandidateSlugs(company).map(normalizeCompany)
-	])
-	const companyMatches = html.matchAll(/data-company='([^']*)'/g)
-
-	for (const match of companyMatches) {
-		try {
-			const parsed: unknown = JSON.parse(decodeHtmlEntities(match[1]))
-			if (typeof parsed !== 'object' || parsed === null) {
-				continue
-			}
-
-			const data = parsed as Record<string, unknown>
-			const names = [
-				data.name,
-				data.post_title,
-				data.display_name
-			]
-			const companyUrls = [
-				data.external_url,
-				data.company_url
-			]
-			const nameMatches = names.some((name) =>
-				typeof name === 'string' && normalizedInputs.has(normalizeCompany(name))
-			)
-			const urlMatches = companyUrls.some((url) =>
-				typeof url === 'string'
-				&& getCandidateSlugs(url).some((slug) => normalizedInputs.has(normalizeCompany(slug)))
-			)
-			if (nameMatches || urlMatches) {
-				return {
-					valid: true,
-					investor: 'Andreessen Horowitz',
-					source: 'a16z',
-					reason: `The official Andreessen Horowitz portfolio lists ${company}.`
-				}
-			}
-		}
-		catch {
-			continue
-		}
-	}
-
-	return null
-}
-
 export const POST: RequestHandler = async ({ request }) => {
 	const body: unknown = await request.json()
 	if (typeof body !== 'object' || body === null || !('company' in body)
@@ -152,21 +113,14 @@ export const POST: RequestHandler = async ({ request }) => {
 	}
 
 	const company = body.company.trim()
-	const sourceChecks = await Promise.allSettled([
-		fetchYcMatch(company),
-		fetchA16zMatch(company)
-	])
 	const errors: string[] = []
-
-	for (const result of sourceChecks) {
-		if (result.status === 'rejected') {
-			errors.push(result.reason instanceof Error ? result.reason.message : 'Unknown source error')
-		}
+	let match: OfficialVcMatch | null = null
+	try {
+		match = await fetchYcMatch(company)
 	}
-
-	const ycMatch = sourceChecks[0].status === 'fulfilled' ? sourceChecks[0].value : null
-	const a16zMatch = sourceChecks[1].status === 'fulfilled' ? sourceChecks[1].value : null
-	const match = ycMatch ?? a16zMatch
+	catch (error) {
+		errors.push(error instanceof Error ? error.message : 'Unknown official YC directory error')
+	}
 
 	if (match) {
 		return Response.json(match)
@@ -176,7 +130,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		valid: false,
 		investor: 'none',
 		source: 'none',
-		reason: 'No match was found in the official YC or a16z directories.',
+		reason: 'No match was found in the official Y Combinator directory.',
 		errors
 	}
 	return Response.json(noMatch)

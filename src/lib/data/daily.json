@@ -46,6 +46,41 @@
            "type":"employee_count",
            "company":"airbnb",
            "tolerance_percent":10
+    },
+              {"id":10,
+           "type":"stock_ticker",
+           "company":"airbnb"
+    },
+              {"id":11,
+           "type":"founder_company",
+           "founder":"Brian Chesky"
+    },
+              {"id":12,
+           "type":"failure_year",
+           "company":"quibi"
+    },
+              {"id":13,
+           "type":"image_identification",
+           "company":"airbus",
+           "image_kind":"products"
+    },
+              {"id":14,
+           "type":"relationship_match",
+           "company":"anduril",
+           "relationship_type":"investor"
+    },
+              {"id":15,
+           "type":"relationship_match",
+           "company":"audible",
+           "relationship_type":"historical_acquisition"
+    },
+              {"id":16,
+           "type":"former_name",
+           "company":"airbnb"
+    },
+              {"id":17,
+           "type":"brand_phrase",
+           "company":"airbnb"
     }
     ]
   }
