@@ -1,56 +1,9 @@
-# sv
+# DailyVC
+Billion-dollar valuations, coorperate frauds and forgotten startups, test your knowledge of business with daily challenges.
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+<img width="672" height="565" alt="Screenshot 2026-12-24 at 17 01 22" src="https://github.com/user-attachments/assets/0efda1cc-b19d-4a18-a594-ad7fda1ee59c" />
+<img width="675" height="349" alt="Screenshot 2026-12-24 at 17 01 06" src="https://github.com/user-attachments/assets/39171bea-45b2-4dad-87b4-0d4f65205ea0" />
 
-## Creating a project
 
-If you're seeing this, you've probably already done this step. Congrats!
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@1.10.0 create --template minimal --types ts --install npm my-app
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+<img width="693" height="926" alt="Screenshot 2026-12-24 at 17 00 45" src="https://github.com/user-attachments/assets/a62bcd6f-4f1a-457a-8014-d8d07b7cb33f" />
