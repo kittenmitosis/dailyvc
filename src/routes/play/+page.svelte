@@ -1740,6 +1740,9 @@ function getOrdinalEnding(day:number): string {
         }
     }
 </script>
+<svelte:head>
+    <title>{dashedDateToWordedDate(new Date().toISOString().split('T')[0])}</title>
+</svelte:head>
 {#snippet attributedQuestionImage(image: DataGuessImage | undefined, showCredit: boolean)}
         {#if image}
                 <figure class="question-image-credit">

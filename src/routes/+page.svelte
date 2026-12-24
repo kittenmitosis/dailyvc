@@ -32,10 +32,11 @@ function mouseMove(event: MouseEvent){
     }
 }
 </script>
+<svelte:head><title>Daily VC</title></svelte:head>
 <svelte:window onmousemove={mouseMove} />
 <div class="custom-cursor" class:is-hovering={isHovering} class:is-selecting={isSelecting} style="left:{x}px; top:{y}px"></div>
 <section class="page">
-<h1> DailyVC</h1>
+<h1>DailyVC</h1>
 <p id="tagline">Billion-dollar valuations, coorperate frauds and forgotten startups, test your knowledge of business with daily challenges.  </p>
 <p id="tagline">Hover on some of the orange rectangles below to see what sort of questions you'll answer </p>
 <button onclick={() => { goto("/play")}}> Play today's game</button>
