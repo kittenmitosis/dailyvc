@@ -76,9 +76,10 @@
     }
 
 
-    ::selection.hover-me{
-        display: hidden;
-    }
+.hover-me::selection {
+    background: transparent;
+}
+
     section{
         display: flex;
         flex-direction: row;

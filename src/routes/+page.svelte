@@ -105,4 +105,14 @@ h1{
         margin: 1px;
         padding: 1px;
     }
+    @media (max-width: 700px){
+        .page{
+            height: auto;
+            max-width: none;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding-inline: 16px;
+            width: 100%;
+        }
+    }
 </style>

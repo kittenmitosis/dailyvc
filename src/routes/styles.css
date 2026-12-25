@@ -110,3 +110,14 @@ button{
             display: none;
         }
     }
+
+@media (max-width: 700px){
+    html,
+    body{
+        background-color: oldlace;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overscroll-behavior-y: none;
+    }
+}

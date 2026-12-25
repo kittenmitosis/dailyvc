@@ -311,8 +311,9 @@
       },
       {
         "id": 7,
-        "type": "failure_year",
-        "company": "arivale"
+        "type": "image_identification",
+        "company": "bird",
+        "image_kind": "products"
       }
     ]
   },
@@ -402,8 +403,9 @@
       },
       {
         "id": 5,
-        "type": "failure_year",
-        "company": "kittyhawk"
+        "type": "image_identification",
+        "company": "skydio",
+        "image_kind": "products"
       },
       {
         "id": 6,
@@ -493,8 +495,9 @@
       },
       {
         "id": 3,
-        "type": "failure_year",
-        "company": "katerra"
+        "type": "image_identification",
+        "company": "matterport",
+        "image_kind": "products"
       },
       {
         "id": 4,

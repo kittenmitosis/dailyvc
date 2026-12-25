@@ -536,6 +536,30 @@ function getCompanyDisplayName(companyId: unknown){
     return companies.find((company) => company.id === companyId)?.name
         ?? capitaliseFirstLetter(companyId)
 }
+function parseDataGuessImage(candidate: unknown): DataGuessImage | undefined{
+    if (!isRecord(candidate)
+        || (candidate.kind !== "products" && candidate.kind !== "headquarters" && candidate.kind !== "logo" && candidate.kind !== "founders")
+        || typeof candidate.url !== "string"
+        || typeof candidate.source_url !== "string"
+        || typeof candidate.license_url !== "string"
+        || typeof candidate.subject !== "string"
+        || typeof candidate.author !== "string"
+        || typeof candidate.license !== "string"
+        || typeof candidate.modifications !== "string"){
+        return undefined
+    }
+
+    return {
+        url: candidate.url,
+        source_url: candidate.source_url,
+        license_url: candidate.license_url,
+        subject: candidate.subject,
+        author: candidate.author,
+        license: candidate.license,
+        modifications: candidate.modifications,
+        kind: candidate.kind
+    }
+}
 function getCompanyImage(companyId: string, preferredKind?: DataGuessImage["kind"]): DataGuessImage | undefined{
     const companyImageData: unknown = companyImages.get(companyId)
     if (!isRecord(companyImageData)){
@@ -546,30 +570,27 @@ function getCompanyImage(companyId: string, preferredKind?: DataGuessImage["kind
         ? [companyImageData[preferredKind]]
         : [companyImageData.logo, companyImageData.products, companyImageData.headquarters, companyImageData.founders]
     for (const candidate of candidates){
-        if (isRecord(candidate)
-            && (candidate.kind === "products" || candidate.kind === "headquarters" || candidate.kind === "logo" || candidate.kind === "founders")
-            && (!preferredKind || candidate.kind === preferredKind)
-            && typeof candidate.url === "string"
-            && typeof candidate.source_url === "string"
-            && typeof candidate.license_url === "string"
-            && typeof candidate.subject === "string"
-            && typeof candidate.author === "string"
-            && typeof candidate.license === "string"
-            && typeof candidate.modifications === "string"){
-            return {
-                url: candidate.url,
-                source_url: candidate.source_url,
-                license_url: candidate.license_url,
-                subject: candidate.subject,
-                author: candidate.author,
-                license: candidate.license,
-                modifications: candidate.modifications,
-                kind: candidate.kind
-            }
+        const image = parseDataGuessImage(candidate)
+        if (image && (!preferredKind || image.kind === preferredKind)){
+            return image
         }
     }
 
     return undefined
+}
+function getFounderImage(companyId: string, founder: string): DataGuessImage | undefined{
+    const companyImageData: unknown = companyImages.get(companyId)
+    if (!isRecord(companyImageData) || !Array.isArray(companyImageData.additional_images)){
+        return undefined
+    }
+
+    const founderImage = companyImageData.additional_images.find((candidate: unknown) =>
+        isRecord(candidate)
+        && candidate.kind === "founders"
+        && typeof candidate.subject === "string"
+        && normalizeDataGuessAnswer(candidate.subject) === normalizeDataGuessAnswer(founder)
+    )
+    return parseDataGuessImage(founderImage)
 }
 function getNonLogoCompanyImage(companyId: string, preferredKind?: DataGuessImage["kind"]): DataGuessImage | undefined{
     if (preferredKind && preferredKind !== "logo"){
@@ -642,6 +663,10 @@ function getDataGuessQuestion(question: (typeof questions)[number] = q): DataGue
             return undefined
         }
 
+        const founderImage = matchingCompanies
+            .map((company) => getFounderImage(company.id, founder))
+            .find((image): image is DataGuessImage => image !== undefined)
+
         return {
             prompt: `Which company is ${founder} a founder of?`,
             input_type: "text",
@@ -650,7 +675,7 @@ function getDataGuessQuestion(question: (typeof questions)[number] = q): DataGue
             sources: matchingCompanies.flatMap((company) =>
                 addSource(company.sources?.founders, `${company.name} founders`)
             ),
-            context_image: getNonLogoCompanyImage(matchingCompanies[0].id, "founders")
+            context_image: founderImage
         }
     }
 
@@ -1451,6 +1476,23 @@ function handleValuationKeydown(event: KeyboardEvent){
     }
 }
 
+function moveChronologicalCompany(companyId: string, direction: -1 | 1){
+    if (answerState || q.type !== "chronological"){
+        return
+    }
+
+    const currentIndex = chronologicalOrder.indexOf(companyId)
+    const nextIndex = currentIndex + direction
+    if (currentIndex < 0 || nextIndex < 0 || nextIndex >= chronologicalOrder.length){
+        return
+    }
+
+    const reordered = [...chronologicalOrder]
+    reordered.splice(currentIndex, 1)
+    reordered.splice(nextIndex, 0, companyId)
+    chronologicalOrder = reordered
+}
+
 function handleChronologyDragStart(event: DragEvent, companyId: string){
     if (answerState){
         event.preventDefault()
@@ -2198,6 +2240,22 @@ function getOrdinalEnding(day:number): string {
                                                                                                 · {getModificationLabel(companyImage.modifications)}
                                                                                         </p>
                                                                                 {/if}
+                                                                                {#if !answerState}
+                                                                                        <div class="chronology-move-controls">
+                                                                                                <button
+                                                                                                        type="button"
+                                                                                                        aria-label={`Move ${company.name} earlier`}
+                                                                                                        disabled={index === 0}
+                                                                                                        onclick={() => moveChronologicalCompany(company.id, -1)}
+                                                                                                >↑</button>
+                                                                                                <button
+                                                                                                        type="button"
+                                                                                                        aria-label={`Move ${company.name} later`}
+                                                                                                        disabled={index === chronologicalCompanies.length - 1}
+                                                                                                        onclick={() => moveChronologicalCompany(company.id, 1)}
+                                                                                                >↓</button>
+                                                                                        </div>
+                                                                                {/if}
                                                                         </figure>
                                                                 </div>
                                                         {/if}
@@ -2762,6 +2820,39 @@ function getOrdinalEnding(day:number): string {
 .chronological-card-main.has-image{
     grid-template-columns: 32px 80px minmax(0, 1fr);
 }
+.chronology-move-controls{
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+    width: 100%;
+}
+.chronology-move-controls button{
+    align-items: center;
+    background: #f2f0eb;
+    border: 1px solid #e8e4dc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    color: #33343a;
+    display: inline-flex;
+    font-size: 1.25rem;
+    font-weight: 700;
+    flex: 1 1 0;
+    height: 44px;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+    touch-action: manipulation;
+}
+.chronology-move-controls button:disabled{
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+.chronology-move-controls button:focus-visible{
+    outline: 3px solid #687386;
+    outline-offset: 2px;
+}
 .chronological-position{
     align-items: center;
     background: #f2f0eb;
@@ -2921,6 +3012,9 @@ function getOrdinalEnding(day:number): string {
     width: 100%;
 }
 @media (min-width: 840px){
+    .chronology-move-controls{
+        display: none;
+    }
     .chronological-list{
         align-items: start;
         flex: 0 0 auto;
@@ -3005,10 +3099,39 @@ function getOrdinalEnding(day:number): string {
         height: auto;
         max-height: none;
     }
+    .chronological-card-main,
+    .chronological-card-main.has-image{
+        align-content: stretch;
+        grid-template-columns: 32px minmax(0, 1fr);
+        grid-template-rows: auto minmax(80px, 1fr);
+    }
+    .chronological-position{
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .chronological-copy{
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .chronological-image{
+        align-self: center;
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
 }
 @media (max-width: 520px){
     .chronological-card h2{
         font-size: 1.6rem;
+    }
+}
+@media (max-width: 700px){
+    .page{
+        height: auto;
+        max-width: none;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-inline: 16px;
+        width: 100%;
     }
 }
 
